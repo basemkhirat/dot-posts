@@ -1,8 +1,5 @@
 <?php
 
-namespace Dot\Posts\Migrations;
-
-use Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
