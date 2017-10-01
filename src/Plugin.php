@@ -17,21 +17,6 @@ class Plugin extends \Dot\Platform\Plugin
     ];
 
     /**
-     * plugin info
-     * @return array
-     */
-    function info()
-    {
-
-        return [
-            "name" => "posts",
-            "version" => "1.0",
-        ];
-
-    }
-
-
-    /**
      *  initialize plugin
      */
     function boot()
