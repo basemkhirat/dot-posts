@@ -2,7 +2,7 @@
 
 namespace Dot\Posts\Models;
 
-use Dot\Model;
+use Dot\Platform\Model;
 
 /**
  * Class PostMeta

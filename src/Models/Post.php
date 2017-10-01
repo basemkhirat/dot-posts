@@ -3,7 +3,7 @@
 namespace Dot\Posts\Models;
 
 use Carbon\Carbon;
-use Dot\Model;
+use Dot\Platform\Model;
 use Dot\Posts\Models\PostMeta;
 use Dot\Seo\Models\SEO;
 use Dot\Media\Models\Media;
@@ -12,7 +12,7 @@ use Dot\Tags\Models\Tag;
 use Dot\Blocks\Models\Block;
 use Dot\Categories\Models\Category;
 use Dot\Galleries\Models\Gallery;
-use LangScope;
+use Dot\Posts\Scopes\Post as PostScope;
 use Cache;
 
 /**
@@ -220,7 +220,7 @@ class Post extends Model
     {
         parent::boot();
 
-        static::addGlobalScope(new LangScope);
+        static::addGlobalScope(new PostScope);
     }
 
 

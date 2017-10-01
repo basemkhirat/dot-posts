@@ -2,15 +2,14 @@
 
 namespace Dot\Posts\Controllers;
 
-use Illuminate\Http\Request;
-use Dot\ApiController;
+use Dot\Platform\APIController;
 use Dot\Posts\Models\Post;
-
+use Illuminate\Http\Request;
 
 /**
  * Class PostsApiController
  */
-class PostsApiController extends ApiController
+class PostsApiController extends APIController
 {
 
     /**
@@ -49,8 +48,8 @@ class PostsApiController extends ApiController
 
         $components = $request->get("with", []);
 
-        foreach($components as $relation => $data){
-            $components[$relation] = function($query) use ($data){
+        foreach ($components as $relation => $data) {
+            $components[$relation] = function ($query) use ($data) {
                 return $query->orderBy(array_get($data, 'order_by', "id"), array_get($data, 'order_direction', "DESC"));
             };
         }

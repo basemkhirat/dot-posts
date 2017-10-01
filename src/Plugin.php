@@ -2,15 +2,11 @@
 
 namespace Dot\Posts;
 
-use Plugin;
-use Navigation;
 use Gate;
+use Navigation;
 use URL;
 
-/**
- * Class PostsPlugin
- */
-class PostsPlugin extends Plugin
+class Plugin extends \Dot\Platform\Plugin
 {
 
     /**

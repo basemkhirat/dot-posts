@@ -2,14 +2,14 @@
 
 namespace Dot\Posts\Controllers;
 
-use Request;
-use View;
 use Action;
-use Redirect;
-use Dot\Controller;
 use Dot\Auth\Models\Auth;
+use Dot\Platform\Controller;
 use Dot\Posts\Models\Post;
 use Dot\Posts\Models\PostMeta;
+use Redirect;
+use Request;
+use View;
 
 
 /**
@@ -127,7 +127,7 @@ class PostsController extends Controller
             $post->lang = app()->getLocale();
 
             $post->published_at = Request::get('published_at');
-            if(in_array($post->published_at, [NULL, ""])){
+            if (in_array($post->published_at, [NULL, ""])) {
                 $post->published_at = date("Y-m-d H:i:s");
             }
 
