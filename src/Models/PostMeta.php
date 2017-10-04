@@ -6,6 +6,7 @@ use Dot\Platform\Model;
 
 /**
  * Class PostMeta
+ * @package Dot\Posts\Models
  */
 class PostMeta extends Model
 {
