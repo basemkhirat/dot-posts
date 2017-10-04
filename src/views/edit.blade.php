@@ -9,18 +9,18 @@
             <div class="col-lg-4 col-md-6 col-sm-6 col-xs-12">
                 <h2>
                     <i class="fa fa-newspaper-o"></i>
-                    <?php echo $post->id ? trans("posts::posts.edit") : trans("posts::posts.add_new"); ?>
+                    {{ $post->id ? trans("posts::posts.edit") : trans("posts::posts.add_new") }}
                 </h2>
                 <ol class="breadcrumb">
                     <li>
-                        <a href="<?php echo route("admin"); ?>"><?php echo trans("admin::common.admin") ?></a>
+                        <a href="{{ route("admin") }}">{{ trans("admin::common.admin") }}</a>
                     </li>
                     <li>
-                        <a href="<?php echo route("admin.posts.show"); ?>"><?php echo trans("posts::posts.posts"); ?></a>
+                        <a href="{{ route("admin.posts.show") }}">{{ trans("posts::posts.posts") }}</a>
                     </li>
                     <li class="active">
                         <strong>
-                            <?php echo $post->id ? trans("posts::posts.edit") : trans("posts::posts.add_new"); ?>
+                            {{ $post->id ? trans("posts::posts.edit") : trans("posts::posts.add_new") }}
                         </strong>
                     </li>
                 </ol>
@@ -28,15 +28,15 @@
 
             <div class="col-lg-8 col-md-6 col-sm-6 col-xs-12 text-right">
 
-                <?php if ($post->id) { ?>
-                <a href="<?php echo route("admin.posts.create"); ?>" class="btn btn-primary btn-labeled btn-main"> <span
+                @if ($post->id)
+                <a href="{{ route("admin.posts.create") }}" class="btn btn-primary btn-labeled btn-main"> <span
                         class="btn-label icon fa fa-plus"></span>
-                    <?php echo trans("posts::posts.add_new") ?></a>
-                <?php } ?>
+                    {{ trans("posts::posts.add_new") }}</a>
+                @endif
 
                 <button type="submit" class="btn btn-flat btn-danger btn-main">
                     <i class="fa fa-download" aria-hidden="true"></i>
-                    <?php echo trans("posts::posts.save_post") ?>
+                    {{ trans("posts::posts.save_post") }}
                 </button>
 
             </div>
@@ -46,7 +46,7 @@
 
             @include("admin::partials.messages")
 
-            <input type="hidden" name="_token" value="<?php echo csrf_token(); ?>"/>
+            <input type="hidden" name="_token" value="{{ csrf_token() }}"/>
             <div class="row">
                 <div class="col-md-8">
                     <div class="panel panel-default">
@@ -54,14 +54,14 @@
 
                             <div class="form-group">
                         <textarea name="title" class="form-control input-lg" rows="1" id="post_title"
-                                  placeholder="<?php echo trans("posts::posts.attributes.title") ?>"><?php echo @Request
-                                ::old("title", $post->title); ?></textarea>
+                                  placeholder="{{ trans("posts::posts.attributes.title") }}">{{ @Request
+                                ::old("title", $post->title) }}</textarea>
                             </div>
 
                             <div class="form-group">
                         <textarea name="excerpt" class="form-control" id="post_excerpt"
-                                  placeholder="<?php echo trans("posts::posts.attributes.excerpt") ?>"><?php echo @Request
-                                ::old("excerpt", $post->excerpt); ?></textarea>
+                                  placeholder="{{ trans("posts::posts.attributes.excerpt") }}">{{ @Request
+                                ::old("excerpt", $post->excerpt) }}</textarea>
                             </div>
 
                             <div class="form-group">
@@ -75,7 +75,7 @@
 
                         <div class="panel-heading">
                             <i class="fa fa-camera"></i>
-                            <?php echo trans("posts::posts.add_fields"); ?>
+                            {{ trans("posts::posts.add_fields") }}
                             <a class="add-custom-field pull-right" href="javascript:void(0)">
                                 <i class="fa fa-plus text-navy"></i>
                             </a>
@@ -86,35 +86,35 @@
 
                             <div class="form-group meta-rows">
 
-                                <?php foreach ($post->meta as $meta) { ?>
+                                @foreach ($post->meta as $meta)
                                 <div class="meta-row">
 
-                                    <input type="text" name="custom_names[]" value="<?php echo $meta->name; ?>"
+                                    <input type="text" name="custom_names[]" value="{{ $meta->name }}"
                                            class="form-control input-md pull-left custom-field-name"
-                                           placeholder="<?php echo trans("posts::posts.custom_name") ?>"/>
+                                           placeholder="{{ trans("posts::posts.custom_name") }}"/>
 
                                     <textarea name="custom_values[]"
                                               class="form-control input-lg pull-left custom-field-value"
                                               rows="1"
-                                              placeholder="<?php echo trans("posts::posts.custom_value") ?>"><?php echo $meta->value; ?></textarea>
+                                              placeholder="{{ trans("posts::posts.custom_value") }}">{{ $meta->value }}</textarea>
 
                                     <a class="remove-custom-field pull-right" href="javascript:void(0)">
                                         <i class="fa fa-times text-navy"></i>
                                     </a>
 
                                 </div>
-                                <?php } ?>
+                                @endforeach
 
                                 <div class="meta-row">
 
                                     <input type="text" name="custom_names[]"
                                            class="form-control input-md pull-left custom-field-name"
-                                           placeholder="<?php echo trans("posts::posts.custom_name") ?>"/>
+                                           placeholder="{{ trans("posts::posts.custom_name") }}"/>
 
                                     <textarea name="custom_values[]"
                                               class="form-control input-lg pull-left custom-field-value"
                                               rows="1"
-                                              placeholder="<?php echo trans("posts::posts.custom_value") ?>"></textarea>
+                                              placeholder="{{ trans("posts::posts.custom_value") }}"></textarea>
 
                                     <a class="remove-custom-field pull-right" href="javascript:void(0)">
                                         <i class="fa fa-times text-navy"></i>
@@ -135,7 +135,7 @@
                             <div class="panel panel-default">
                                 <div class="panel-heading">
                                     <i class="fa fa-camera"></i>
-                                    <?php echo trans("posts::posts.add_image"); ?>
+                                    {{ trans("posts::posts.add_image") }}
                                     <a class="remove-post-image pull-right" href="javascript:void(0)">
                                         <i class="fa fa-times text-navy"></i>
                                     </a>
@@ -143,16 +143,16 @@
                                 <div class="panel-body form-group">
                                     <div class="row post-image-block">
                                         <input type="hidden" name="image_id" class="post-image-id"
-                                               value="<?php echo ($post->image) ? $post->image->id : 0; ?>">
+                                               value="{{ ($post->image) ? $post->image->id : 0 }}">
 
                                         <a class="change-post-image label" href="javascript:void(0)">
                                             <i class="fa fa-pencil text-navy"></i>
-                                            <?php echo trans("posts::posts.change_image"); ?>
+                                            {{ trans("posts::posts.change_image") }}
                                         </a>
 
                                         <a class="post-media-preview" href="javascript:void(0)">
                                             <img width="100%" height="130px" class="post-image"
-                                                 src="<?php if ($post and @ $post->image) { ?> <?php echo thumbnail($post->image->path); ?> <?php } else { ?> <?php echo assets("admin::default/image.png"); ?><?php } ?>">
+                                                 src="{{ ($post and @$post->image) ? thumbnail($post->image->path) : assets("admin::default/image.png") }}">
                                         </a>
                                     </div>
                                 </div>
@@ -163,7 +163,7 @@
                             <div class="panel panel-default">
                                 <div class="panel-heading">
                                     <i class="fa fa-camera"></i>
-                                    <?php echo trans("posts::posts.add_media"); ?>
+                                    {{ trans("posts::posts.add_media") }}
                                     <a class="remove-post-media pull-right" href="javascript:void(0)">
                                         <i class="fa fa-times text-navy"></i>
                                     </a>
@@ -171,17 +171,17 @@
                                 <div class="panel-body form-group">
                                     <div class="row post-media-block">
                                         <input type="hidden" name="media_id" class="post-media-id"
-                                               value="<?php echo ($post->media) ? $post->media->id : 0; ?>">
+                                               value="{{ ($post->media) ? $post->media->id : 0 }}">
 
 
                                         <a class="change-post-media label" href="javascript:void(0)">
                                             <i class="fa fa-pencil text-navy"></i>
-                                            <?php echo trans("posts::posts.change_media"); ?>
+                                            {{ trans("posts::posts.change_media") }}
                                         </a>
 
                                         <a class="post-media-preview" href="javascript:void(0)">
                                             <img width="100%" height="130px" class="post-media"
-                                                 src="<?php if ($post and @ $post->media) { ?> <?php echo($post->media->provider_image); ?> <?php } else { ?> <?php echo assets("admin::default/video.png"); ?><?php } ?>">
+                                                 src="{{ ($post and @ $post->media) ? ($post->media->provider_image) : assets("admin::default/video.png") }}">
                                         </a>
                                     </div>
                                 </div>
@@ -190,37 +190,33 @@
 
                     </div>
 
-                    <?php Action::render("post.form.featured", $post); ?>
+                    <?php Action::render("post.form.featured", $post) ?>
 
                 </div>
                 <div class="col-md-4">
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <i class="fa fa-check-square"></i>
-                            <?php echo trans("posts::posts.post_status"); ?>
+                            {{ trans("posts::posts.post_status") }}
                         </div>
                         <div class="panel-body">
                             <div class="form-group switch-row">
                                 <label class="col-sm-9 control-label"
-                                       for="input-status"><?php echo trans("posts::posts.attributes.status") ?></label>
+                                       for="input-status">{{ trans("posts::posts.attributes.status") }}</label>
                                 <div class="col-sm-3">
-                                    <input <?php if (@Request::old("status", $post->status)) { ?>
-                                           checked="checked" <?php } ?>
+                                    <input @if (@Request::old("status", $post->status)) checked="checked" @endif
                                            type="checkbox" id="input-status" name="status" value="1"
                                            class="status-switcher switcher-sm">
                                 </div>
                             </div>
 
                             <div class="form-group format-area event-format-area">
-                                <?php /* ?>
-                            <label for="input-published_at"><?php echo trans("posts::posts.attributes.published_at") ?></label>
-                            <?php */ ?>
                                 <div class="input-group date datetimepick">
                                     <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
                                     <input name="published_at" type="text"
-                                           value="<?php echo (!$post->id) ? date("Y-m-d H:i:s") : @Request::old('published_at', $post->published_at); ?>"
+                                           value="{{ (!$post->id) ? date("Y-m-d H:i:s") : @Request::old('published_at', $post->published_at) }}"
                                            class="form-control" id="input-published_at"
-                                           placeholder="<?php echo trans("posts::posts.attributes.published_at") ?>">
+                                           placeholder="{{ trans("posts::posts.attributes.published_at") }}">
                                 </div>
                             </div>
                         </div>
@@ -229,22 +225,22 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <i class="fa fa-folder"></i>
-                            <?php echo trans("posts::posts.attributes.format"); ?>
+                            {{ trans("posts::posts.attributes.format") }}
                         </div>
                         <div class="panel-body">
                             <div class="form-group" style="margin-bottom:0px">
 
-                                <?php foreach (config("posts.formats") as $format => $icon) { ?>
+                                @foreach (config("posts.formats") as $format => $icon)
                                 <div class="radio" style="margin-top: 0;">
                                     <label>
-                                        <input type="radio" name="format" value="<?php echo $format; ?>"
+                                        <input type="radio" name="format" value="{{ $format }}"
                                                class="i-checks"
-                                               <?php if ((!$post->id and $format == "post") or ($post and $post->format == $format)) { ?>checked<?php } ?>>&nbsp;
-                                        <i class="fa <?php echo $icon ?>"></i>&nbsp;
-                                        <span class="lbl"><?php echo trans('posts::posts.format_' . $format); ?></span>
+                                               @if ((!$post->id and $format == "post") or ($post and $post->format == $format)) checked @endif>&nbsp;
+                                        <i class="fa {{ $icon }}"></i>&nbsp;
+                                        <span class="lbl">{{ trans('posts::posts.format_' . $format) }}</span>
                                     </label>
                                 </div>
-                                <?php } ?>
+                                @endforeach
                             </div>
 
                         </div>
@@ -254,11 +250,11 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <i class="fa fa-folder"></i>
-                            <?php echo trans("posts::posts.add_category"); ?>
+                            {{ trans("posts::posts.add_category") }}
                         </div>
                         <div class="panel-body">
 
-                            <?php if (Dot\Categories\Models\Category::count()) { ?>
+                            @if (Dot\Categories\Models\Category::count())
                             <ul class='tree-views'>
                                 <?php
                                 echo Dot\Categories\Models\Category::tree(array(
@@ -273,32 +269,36 @@
                                 ));
                                 ?>
                             </ul>
-                            <?php } else { ?>
-                            <?php echo trans("categories::categories.no_records"); ?>
-                            <?php } ?>
+                            @else
+                            {{ trans("categories::categories.no_records") }}
+                            @endif
                         </div>
                     </div>
 
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <i class="fa fa-th-large"></i>
-                            <?php echo trans("posts::posts.add_block"); ?>
+                            {{ trans("posts::posts.add_block") }}
                         </div>
                         <div class="panel-body">
-                            <?php if (Dot\Blocks\Models\Block::count()) { ?>
+                            @if (Dot\Blocks\Models\Block::count())
                             <ul class='tree-views'>
-                                <?php foreach(Dot\Blocks\Models\Block::all() as $block){ ?>
+                                @foreach(Dot\Blocks\Models\Block::all() as $block)
                                 <li>
-                                    <div class='tree-row checkbox i-checks'><label><input type='checkbox'
-                                                                                          <?php if ($post and in_array($block->id, $post_blocks->pluck("id")->toArray())) { echo 'checked="checked"'; } ?>
-                                                                                          name='blocks[]'
-                                                                                          value='<?php echo $block->id; ?>'>
-                                            &nbsp; <?php echo $block->name ?></label></div>
-                                <?php } ?>
+                                    <div class='tree-row checkbox i-checks'>
+                                        <label>
+                                            <input type='checkbox'
+                                                @if ($post and in_array($block->id, $post_blocks->pluck("id")->toArray())) checked="checked" @endif
+                                                name='blocks[]'
+                                                value='{{ $block->id }}'>
+                                            &nbsp; {{ $block->name }}
+                                        </label>
+                                    </div>
+                                @endforeach
                             </ul>
-                            <?php } else { ?>
-                            <?php echo trans("posts::posts.no_blocks"); ?>
-                            <?php } ?>
+                            @else
+                            {{ trans("posts::posts.no_blocks") }}
+                            @endif
                         </div>
                     </div>
 
@@ -306,30 +306,31 @@
                     <div class="panel panel-default format-area album-format-area">
                         <div class="panel-heading">
                             <i class="fa fa-camera"></i>
-                            <?php echo trans("posts::posts.add_gallery"); ?>
+                            {{ trans("posts::posts.add_gallery") }}
                             <a href="javascript:void(0)" class="add_gallery pull-right text-navy"><i
                                     class="fa fa-plus"></i></a>
                         </div>
                         <div class="panel-body">
                             <div class="iwell add_gallery"
-                                 <?php if ($post and count($post_galleries->toArray()) > 0) { ?>style="display:none"<?php } ?>>
-                                <?php echo trans("posts::posts.no_galleries_found"); ?>
+                                 @if ($post and count($post_galleries->toArray()) > 0) style="display:none" @endif>
+                                {{ trans("posts::posts.no_galleries_found") }}
                                 <a href="javascript:void(0)" class="add_gallery pull-right text-navy"><i
                                         class="fa fa-info-circle"></i></a>
                             </div>
 
                             <div class="post_galleries">
-                                <?php if ($post) { ?>
-                                <?php foreach ($post_galleries->toArray() as $gallery) { ?>
+                                @if ($post)
+                                @foreach ($post_galleries->toArray() as $gallery)
                                 <div class="iwell post_gallery"
-                                     data-gallery-id="<?php echo $gallery["id"] ?>"><?php echo $gallery["name"]; ?>
-                                    <input type="hidden" name="galleries[]"
-                                           value="<?php echo $gallery["id"]; ?>"/>
+                                     data-gallery-id="{{ $gallery["id"] }}">{{ $gallery["name"] }}
+                                    <input type="hidden" name="galleries[]" value="{{ $gallery["id"] }}"/>
                                     <a href="javascript:void(0)"
-                                       class="remove_gallery pull-right text-navy"><i
-                                            class="fa fa-times"></i></a></div>
-                                <?php } ?>
-                                <?php } ?>
+                                       class="remove_gallery pull-right text-navy">
+                                       <i class="fa fa-times"></i>
+                                    </a>
+                                </div>
+                                @endforeach
+                                @endif
 
                             </div>
                         </div>
@@ -339,18 +340,18 @@
                     <div class="panel panel-default">
                         <div class="panel-heading">
                             <i class="fa fa-tags"></i>
-                            <?php echo trans("posts::posts.add_tag"); ?>
+                            {{ trans("posts::posts.add_tag") }}
                         </div>
                         <div class="panel-body">
                             <div class="form-group" style="position:relative">
                                 <input type="hidden" name="tags" id="tags_names"
-                                       value="<?php echo join(",", $post_tags); ?>">
+                                       value="{{ join(",", $post_tags) }}">
                                 <ul id="mytags"></ul>
                             </div>
                         </div>
                     </div>
 
-                    <?php Action::render("post.form.sidebar", $post); ?>
+                    <?php Action::render("post.form.sidebar", $post) ?>
 
                 </div>
 
@@ -365,10 +366,10 @@
 
 @push("header")
 
-    <link href="<?php echo assets("admin::tagit") ?>/jquery.tagit.css" rel="stylesheet" type="text/css">
-    <link href="<?php echo assets("admin::tagit") ?>/tagit.ui-zendesk.css" rel="stylesheet" type="text/css">
+    <link href="{{ assets("admin::tagit") }}/jquery.tagit.css" rel="stylesheet" type="text/css">
+    <link href="{{ assets("admin::tagit") }}/tagit.ui-zendesk.css" rel="stylesheet" type="text/css">
 
-    <link href="<?php echo assets('admin::css/plugins/datetimepicker/bootstrap-datetimepicker.min.css'); ?>"
+    <link href="{{ assets('admin::css/plugins/datetimepicker/bootstrap-datetimepicker.min.css') }}"
           rel="stylesheet" type="text/css">
 
 
@@ -403,10 +404,10 @@
 
 @push("footer")
 
-    <script type="text/javascript" src="<?php echo assets("admin::tagit") ?>/tag-it.js"></script>
-    <script type="text/javascript" src="<?php echo assets('admin::js/plugins/moment/moment.min.js') ?>"></script>
+    <script type="text/javascript" src="{{ assets("admin::tagit") }}/tag-it.js"></script>
+    <script type="text/javascript" src="{{ assets('admin::js/plugins/moment/moment.min.js') }}"></script>
     <script type="text/javascript"
-            src="<?php echo assets('admin::js/plugins/datetimepicker/bootstrap-datetimepicker.min.js') ?>"></script>
+            src="{{ assets('admin::js/plugins/datetimepicker/bootstrap-datetimepicker.min.js') }}"></script>
 
     <script>
 
@@ -442,7 +443,7 @@
             $("body").on("click", ".remove-custom-field", function () {
 
                 var item = $(this);
-                confirm_box("<?php echo trans("posts::posts.sure_delete_field"); ?>", function () {
+                confirm_box("{{ trans("posts::posts.sure_delete_field") }}", function () {
                     item.parents(".meta-row").remove();
                 });
 
@@ -453,10 +454,10 @@
                 var html = ' <div class="meta-row">'
                     + '<input type="text" name="custom_names[]"'
                     + 'class="form-control input-md pull-left custom-field-name"'
-                    + ' placeholder="<?php echo trans("posts::posts.custom_name") ?>"/>'
+                    + ' placeholder="{{ trans("posts::posts.custom_name") }}"/>'
                     + '   <textarea name="custom_values[]" class="form-control input-lg pull-left custom-field-value"'
                     + '   rows="1"'
-                    + '   placeholder="<?php echo trans("posts::posts.custom_value") ?>"></textarea>'
+                    + '   placeholder="{{ trans("posts::posts.custom_value") }}"></textarea>'
                     + '   <a class="remove-custom-field pull-right" href="javascript:void(0)">'
                     + '   <i class="fa fa-times text-navy"></i>'
                     + '   </a>'
@@ -521,7 +522,7 @@
                     }
                 },
                 error: function (media_path) {
-                    alert_box("<?php echo trans("posts::posts.not_image_file") ?>");
+                    alert_box("{{ trans("posts::posts.not_image_file") }}");
                 }
             });
 
@@ -536,20 +537,20 @@
                     }
                 },
                 error: function (media_path) {
-                    alert_box("<?php echo trans("posts::posts.not_media_file") ?>");
+                    alert_box("{{ trans("posts::posts.not_media_file") }}");
                 }
             });
 
             $(".remove-post-image").click(function () {
                 var base = $(this);
                 $(".post-image-id").first().val(0);
-                $(".post-image").attr("src", "<?php echo assets("admin::default/post.png"); ?>");
+                $(".post-image").attr("src", "{{ assets("admin::default/post.png") }}");
             });
 
             $(".remove-post-media").click(function () {
                 var base = $(this);
                 $(".post-media-id").first().val(0);
-                $(".post-media").attr("src", "<?php echo assets("admin::default/media.gif"); ?>");
+                $(".post-media").attr("src", "{{ assets("admin::default/media.gif") }}");
             });
 
 
@@ -562,7 +563,7 @@
                 removeConfirmation: true,
                 tagSource: function (request, response) {
                     $.ajax({
-                        url: "<?php echo route("admin.tags.search"); ?>",
+                        url: "{{ route("admin.tags.search") }}",
                         data: {q: request.term},
                         dataType: "json",
                         success: function (data) {
