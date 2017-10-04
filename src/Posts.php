@@ -2,12 +2,9 @@
 
 namespace Dot\Posts;
 
-use Dot\Platform\Facades\Plugin;
-use function foo\func;
-use Gate;
+use Illuminate\Support\Facades\Auth;
 use Navigation;
 use URL;
-
 
 class Posts extends \Dot\Platform\Plugin
 {
@@ -29,31 +26,13 @@ class Posts extends \Dot\Platform\Plugin
 
         Navigation::menu("sidebar", function ($menu) {
 
-            if (Gate::allows("posts.manage")) {
+            if (Auth::user()->can("posts.manage")) {
 
                 $menu->item('posts', trans("posts::posts.posts"), URL::to(ADMIN . '/posts'))
                     ->order(0)
                     ->icon("fa-newspaper-o");
-
             }
 
         });
-    }
-
-    /**
-     * install plugin
-     */
-    function install()
-    {
-        parent::install();
-    }
-
-
-    /**
-     *  uninstall plugin
-     */
-    function uninstall()
-    {
-        parent::uninstall();
     }
 }

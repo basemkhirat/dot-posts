@@ -6,6 +6,7 @@ use Dot\Platform\Model;
 
 /**
  * Class PostTag
+ * @package Dot\Posts\Models
  */
 class PostTag extends Model
 {

@@ -14,27 +14,20 @@ use View;
 
 /**
  * Class PostsController
+ * @package Dot\Posts\Controllers
  */
 class PostsController extends Controller
 {
 
     /**
+     * View payload
      * @var array
      */
     protected $data = [];
 
 
     /**
-     * PostsController constructor.
-     */
-    function __construct()
-    {
-        parent::__construct();
-        $this->middleware("permission:pages.manage");
-    }
-
-    /**
-     * list all posts
+     * Show all posts
      * @return mixed
      */
     function index()
@@ -107,13 +100,16 @@ class PostsController extends Controller
         return View::make("posts::show", $this->data);
     }
 
+
     /**
-     * create new post
+     * Create a new post
      * @return mixed
      */
     public function create()
     {
+
         $post = new Post();
+
         if (Request::isMethod("post")) {
 
             $post->title = Request::get('title');
@@ -127,11 +123,13 @@ class PostsController extends Controller
             $post->lang = app()->getLocale();
 
             $post->published_at = Request::get('published_at');
+
             if (in_array($post->published_at, [NULL, ""])) {
                 $post->published_at = date("Y-m-d H:i:s");
             }
 
-            // fire post saving action
+            // Fire saving action
+
             Action::fire("post.saving", $post);
 
             if (!$post->validate()) {
@@ -144,8 +142,10 @@ class PostsController extends Controller
             $post->galleries()->sync(Request::get("galleries", []));
             $post->syncBlocks(Request::get("blocks", []));
 
-            // saving meta
+            // Saving post meta
+
             $custom_fields = array_filter(array_combine(Request::get("custom_names", []), Request::get("custom_values", [])));
+
             foreach ($custom_fields as $name => $value) {
                 $meta = new PostMeta();
                 $meta->name = $name;
@@ -153,13 +153,13 @@ class PostsController extends Controller
                 $post->meta()->save($meta);
             }
 
-            // fire  saved action
+            // Fire saved action
+
             Action::fire("post.saved", $post);
 
             return Redirect::route("admin.posts.edit", array("id" => $post->id))
                 ->with("message", trans("posts::posts.events.created"));
         }
-
 
         $this->data["post_tags"] = array();
         $this->data["post_categories"] = collect([]);
@@ -171,7 +171,7 @@ class PostsController extends Controller
     }
 
     /**
-     * edit post
+     * Edit post by id
      * @param $id
      * @return mixed
      */
@@ -192,7 +192,8 @@ class PostsController extends Controller
             $post->published_at = Request::get('published_at') != "" ? Request::get('published_at') : date("Y-m-d H:i:s");
             $post->lang = app()->getLocale();
 
-            // fire post saving action
+            // Fire saving action
+
             Action::fire("post.saving", $post);
 
             if (!$post->validate()) {
@@ -205,9 +206,12 @@ class PostsController extends Controller
             $post->syncTags(Request::get("tags", []));
             $post->syncBlocks(Request::get("blocks", []));
 
-            // saving meta
+            // Fire saved action
+
             PostMeta::where("post_id", $post->id)->delete();
+
             $custom_fields = array_filter(array_combine(Request::get("custom_names", []), Request::get("custom_values", [])));
+
             foreach ($custom_fields as $name => $value) {
                 $meta = new PostMeta();
                 $meta->name = $name;
@@ -215,7 +219,8 @@ class PostsController extends Controller
                 $post->meta()->save($meta);
             }
 
-            // fire post saved action
+            // Fire saved action
+
             Action::fire("post.saved", $post);
 
             return Redirect::route("admin.posts.edit", array("id" => $id))->with("message", trans("posts::posts.events.updated"));
@@ -231,19 +236,21 @@ class PostsController extends Controller
     }
 
     /**
-     * delete posts
+     * Delete post by id
      * @return mixed
      */
     public function delete()
     {
         $ids = Request::get("id");
-        if (!is_array($ids)) {
-            $ids = array($ids);
-        }
+
+        $ids = is_array($ids) ? $ids : [$ids];
+
         foreach ($ids as $ID) {
+
             $post = Post::findOrFail($ID);
 
-            // fire post deleting action
+            // Fire deleting action
+
             Action::fire("post.deleting", $post);
 
             $post->tags()->detach();
@@ -253,33 +260,37 @@ class PostsController extends Controller
 
             $post->delete();
 
-            // fire post deleted action
+            // Fire deleted action
+
             Action::fire("post.deleted", $post);
         }
+
         return Redirect::back()->with("message", trans("posts::posts.events.deleted"));
     }
 
     /**
-     * activating posts
+     * Activating / Deactivating post by id
      * @param $status
      * @return mixed
      */
     public function status($status)
     {
         $ids = Request::get("id");
-        if (!is_array($ids)) {
-            $ids = array($ids);
-        }
+
+        $ids = is_array($ids) ? $ids : [$ids];
+
         foreach ($ids as $id) {
+
             $post = Post::findOrFail($id);
 
-            // fire post saving action
+            // Fire saving action
             Action::fire("post.saving", $post);
 
             $post->status = $status;
             $post->save();
 
-            // fire post saved action
+            // Fire saved action
+
             Action::fire("post.saved", $post);
         }
 
@@ -288,6 +299,7 @@ class PostsController extends Controller
         } else {
             $message = trans("posts::posts.events.deactivated");
         }
+
         return Redirect::back()->with("message", $message);
     }
 

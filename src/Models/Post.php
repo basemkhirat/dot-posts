@@ -2,9 +2,7 @@
 
 namespace Dot\Posts\Models;
 
-use Carbon\Carbon;
 use Dot\Platform\Model;
-use Dot\Posts\Models\PostMeta;
 use Dot\Seo\Models\SEO;
 use Dot\Media\Models\Media;
 use Dot\Users\Models\User;
@@ -15,16 +13,13 @@ use Dot\Galleries\Models\Gallery;
 use Dot\Posts\Scopes\Post as PostScope;
 use Cache;
 
+
 /**
  * Class Post
+ * @package Dot\Posts\Models
  */
 class Post extends Model
 {
-
-    /**
-     * @var string
-     */
-    protected $module = 'posts';
 
     /**
      * @var string
@@ -74,6 +69,7 @@ class Post extends Model
 
 
     /**
+     * Status scope
      * @param $query
      * @param $status
      */
@@ -91,6 +87,7 @@ class Post extends Model
     }
 
     /**
+     * Format scope
      * @param $query
      * @param $format
      */
@@ -100,6 +97,7 @@ class Post extends Model
     }
 
     /**
+     * Meta relation
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function meta()
@@ -108,6 +106,7 @@ class Post extends Model
     }
 
     /**
+     * Seo relation
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function seo()
@@ -116,6 +115,7 @@ class Post extends Model
     }
 
     /**
+     * Image relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
     public function image()
@@ -124,6 +124,7 @@ class Post extends Model
     }
 
     /**
+     * Media relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
     public function media()
@@ -132,6 +133,7 @@ class Post extends Model
     }
 
     /**
+     * User relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
     public function user()
@@ -140,6 +142,7 @@ class Post extends Model
     }
 
     /**
+     * Tags relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function tags()
@@ -148,6 +151,7 @@ class Post extends Model
     }
 
     /**
+     * Blocks relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function blocks()
@@ -156,6 +160,7 @@ class Post extends Model
     }
 
     /**
+     * Categories relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function categories()
@@ -164,6 +169,7 @@ class Post extends Model
     }
 
     /**
+     * Galleries relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
     public function galleries()
@@ -222,16 +228,4 @@ class Post extends Model
 
         static::addGlobalScope(new PostScope);
     }
-
-
-    function save(array $options = array())
-    {
-        $return = parent::save($options);
-
-        Cache::flush();
-
-        return $return;
-    }
-
-
 }

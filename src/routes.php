@@ -5,7 +5,7 @@
  */
 Route::group(array(
     "prefix" => ADMIN,
-    "middleware" => ["web", "auth"],
+    "middleware" => ["web", "auth", "can:posts.manage"],
         ), function($route) {
     $route->group(array("prefix" => "posts"), function($route) {
         $route->any('/', array("as" => "admin.posts.show", "uses" => "Dot\Posts\Controllers\PostsController@index"));
