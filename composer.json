@@ -12,14 +12,14 @@
 
     "require": {
         "dot/platform": "0.4.*",
-        "dot/media": "*",
-        "dot/users": "*",
-        "dot/seo": "*",
-        "dot/tags": "*",
-        "dot/blocks": "*",
-        "dot/categories": "*",
-        "dot/galleries": "*",
-        "dot/auth": "*"
+        "dot/media": "dev-master",
+        "dot/users": "dev-master",
+        "dot/seo": "dev-master",
+        "dot/tags": "dev-master",
+        "dot/blocks": "dev-master",
+        "dot/categories": "dev-master",
+        "dot/galleries": "dev-master",
+        "dot/auth": "dev-master"
     },
 
     "autoload": {
