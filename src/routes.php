@@ -3,26 +3,30 @@
 /*
  * WEB
  */
-Route::group(array(
+
+Route::group([
     "prefix" => ADMIN,
-    "middleware" => ["web", "auth", "can:posts.manage"],
-        ), function($route) {
-    $route->group(array("prefix" => "posts"), function($route) {
-        $route->any('/', array("as" => "admin.posts.show", "uses" => "Dot\Posts\Controllers\PostsController@index"));
-        $route->any('/create', array("as" => "admin.posts.create", "uses" => "Dot\Posts\Controllers\PostsController@create"));
-        $route->any('/{id}/edit', array("as" => "admin.posts.edit", "uses" => "Dot\Posts\Controllers\PostsController@edit"));
-        $route->any('/delete', array("as" => "admin.posts.delete", "uses" => "Dot\Posts\Controllers\PostsController@delete"));
-        $route->any('/{status}/status', array("as" => "admin.posts.status", "uses" => "Dot\Posts\Controllers\PostsController@status"));
-        $route->post('newSlug', 'Dot\Posts\Controllers\PostsController@new_slug');
+    "middleware" => ["web", "auth:backend", "can:posts.manage"],
+    "namespace" => "Dot\\Posts\\Controllers"
+], function ($route) {
+    $route->group(["prefix" => "posts"], function ($route) {
+        $route->any('/', ["as" => "admin.posts.show", "uses" => "PostsController@index"]);
+        $route->any('/create', ["as" => "admin.posts.create", "uses" => "PostsController@create"]);
+        $route->any('/{id}/edit', ["as" => "admin.posts.edit", "uses" => "PostsController@edit"]);
+        $route->any('/delete', ["as" => "admin.posts.delete", "uses" => "PostsController@delete"]);
+        $route->any('/{status}/status', ["as" => "admin.posts.status", "uses" => "PostsController@status"]);
+        $route->post('newSlug', 'PostsController@new_slug');
     });
 });
 
 /*
  * API
  */
+
 Route::group([
     "prefix" => API,
-    "middleware" => ["auth:api"]
+    "middleware" => ["auth:api"],
+    "namespace" => "Dot\\Posts\\Controllers"
 ], function ($route) {
     $route->get("/posts/show", "Dot\Posts\Controllers\PostsApiController@show");
     $route->post("/posts/create", "Dot\Posts\Controllers\PostsApiController@create");
