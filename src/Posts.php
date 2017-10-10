@@ -2,14 +2,14 @@
 
 namespace Dot\Posts;
 
-use Illuminate\Support\Facades\Auth;
-use Navigation;
-use URL;
 use Dot\Categories\Models\Category;
 use Dot\Galleries\Models\Gallery;
 use Dot\Posts\Models\Post;
 use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
+use Illuminate\Support\Facades\Auth;
+use Navigation;
+use URL;
 
 class Posts extends \Dot\Platform\Plugin
 {
@@ -33,7 +33,7 @@ class Posts extends \Dot\Platform\Plugin
 
             if (Auth::user()->can("posts.manage")) {
 
-                $menu->item('posts', trans("posts::posts.posts"), URL::to(ADMIN . '/posts'))
+                $menu->item('posts', trans("posts::posts.posts"), route("admin.posts.show"))
                     ->order(0)
                     ->icon("fa-newspaper-o");
             }
@@ -96,7 +96,7 @@ class Posts extends \Dot\Platform\Plugin
 
             $data["posts_charts"] = array_reverse($posts_charts);
 
-            return view("dashboard::widgets.featured", $data);
+            return view("posts::widgets.featured", $data);
 
         });
     }
