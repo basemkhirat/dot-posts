@@ -26,11 +26,5 @@
         "psr-4": {
             "Dot\\Posts\\": "src"
         }
-    },
-
-    "config": {
-        "preferred-install": "dist"
-    },
-
-    "minimum-stability" : "dev"
+    }
 }
