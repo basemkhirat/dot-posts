@@ -34,7 +34,7 @@ class PostsController extends Controller
     {
 
         if (Request::isMethod("post")) {
-            if (Request::has("action")) {
+            if (Request::filled("action")) {
                 switch (Request::get("action")) {
                     case "delete":
                         return $this->delete();
@@ -46,53 +46,53 @@ class PostsController extends Controller
             }
         }
 
-        $this->data["sort"] = (Request::has("sort")) ? Request::get("sort") : "created_at";
-        $this->data["order"] = (Request::has("order")) ? Request::get("order") : "DESC";
-        $this->data['per_page'] = (Request::has("per_page")) ? Request::get("per_page") : NULL;
+        $this->data["sort"] = (Request::filled("sort")) ? Request::get("sort") : "created_at";
+        $this->data["order"] = (Request::filled("order")) ? Request::get("order") : "DESC";
+        $this->data['per_page'] = (Request::filled("per_page")) ? Request::get("per_page") : NULL;
 
         $query = Post::with('image', 'user', 'tags')->orderBy($this->data["sort"], $this->data["order"]);
 
-        if (Request::has("tag_id")) {
+        if (Request::filled("tag_id")) {
             $query->whereHas("tags", function ($query) {
                 $query->where("tags.id", Request::get("tag_id"));
             });
         }
 
-        if (Request::has("category_id") and Request::get("category_id") != 0) {
+        if (Request::filled("category_id") and Request::get("category_id") != 0) {
             $query->whereHas("categories", function ($query) {
                 $query->where("categories.id", Request::get("category_id"));
             });
         }
 
-        if (Request::has("block_id") and Request::get("block_id") != 0) {
+        if (Request::filled("block_id") and Request::get("block_id") != 0) {
             $query->whereHas("blocks", function ($query) {
                 $query->where("blocks.id", Request::get("block_id"));
             });
         }
 
-        if (Request::has("format")) {
+        if (Request::filled("format")) {
             $query->where("format", Request::get("format"));
         }
 
-        if (Request::has("from")) {
+        if (Request::filled("from")) {
             $query->where("created_at", ">=", Request::get("from"));
         }
 
-        if (Request::has("to")) {
+        if (Request::filled("to")) {
             $query->where("created_at", "<=", Request::get("to"));
         }
 
-        if (Request::has("user_id")) {
+        if (Request::filled("user_id")) {
             $query->whereHas("user", function ($query) {
                 $query->where("users.id", Request::get("user_id"));
             });
         }
 
-        if (Request::has("status")) {
+        if (Request::filled("status")) {
             $query->where("status", Request::get("status"));
         }
 
-        if (Request::has("q")) {
+        if (Request::filled("q")) {
             $query->search(urldecode(Request::get("q")));
         }
         $this->data["posts"] = $query->paginate($this->data['per_page']);

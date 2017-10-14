@@ -56,31 +56,31 @@ class PostsApiController extends APIController
 
         $query = Post::with($components)->orderBy($sort_by, $sort_direction);
 
-        if ($request->has("q")) {
+        if ($request->filled("q")) {
             $query->search($request->get("q"));
         }
 
-        if ($request->has("format")) {
+        if ($request->filled("format")) {
             $query->where("format", $request->get("format"));
         }
 
-        if ($request->has("status")) {
+        if ($request->filled("status")) {
             $query->where("status", $request->get("status"));
         }
 
-        if ($request->has("category_ids") and count($request->get("category_ids"))) {
+        if ($request->filled("category_ids") and count($request->get("category_ids"))) {
             $query->whereHas("categories", function ($query) use ($request) {
                 $query->whereIn("categories.id", $request->get("category_ids"));
             });
         }
 
-        if ($request->has("tag_ids") and count($request->get("tag_ids"))) {
+        if ($request->filled("tag_ids") and count($request->get("tag_ids"))) {
             $query->whereHas("tags", function ($query) use ($request) {
                 $query->whereIn("tags.id", $request->get("tag_ids"));
             });
         }
 
-        if ($request->has("block_ids") and count($request->get("block_ids"))) {
+        if ($request->filled("block_ids") and count($request->get("block_ids"))) {
             $query->whereHas("blocks", function ($query) use ($request) {
                 $query->whereIn("blocks.id", $request->get("block_ids"));
             });
@@ -142,10 +142,10 @@ class PostsApiController extends APIController
             $post->categories()->sync($categories);
 
             // Saving tags
-            if ($request->has("tag_ids")) {
+            if ($request->filled("tag_ids")) {
                 $tags = $request->get("tag_ids", []);
                 $post->tags()->sync($tags);
-            } elseif ($request->has("tag_names")) {
+            } elseif ($request->filled("tag_names")) {
                 $tags = Tag::saveNames($request->get("tag_names"));
                 $post->tags()->sync($tags);
             }
@@ -197,10 +197,10 @@ class PostsApiController extends APIController
             $post->categories()->sync($categories);
 
             // Saving tags
-            if ($request->has("tag_ids")) {
+            if ($request->filled("tag_ids")) {
                 $tags = $request->get("tag_ids", []);
                 $post->tags()->sync($tags);
-            } elseif ($request->has("tag_names")) {
+            } elseif ($request->filled("tag_names")) {
                 $tags = Tag::saveNames($request->get("tag_names"));
                 $post->tags()->sync($tags);
             }
