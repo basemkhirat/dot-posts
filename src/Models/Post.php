@@ -2,16 +2,16 @@
 
 namespace Dot\Posts\Models;
 
-use Dot\Platform\Model;
-use Dot\Seo\Models\SEO;
-use Dot\Media\Models\Media;
-use Dot\Users\Models\User;
-use Dot\Tags\Models\Tag;
+use Cache;
 use Dot\Blocks\Models\Block;
 use Dot\Categories\Models\Category;
 use Dot\Galleries\Models\Gallery;
+use Dot\Media\Models\Media;
+use Dot\Platform\Model;
 use Dot\Posts\Scopes\Post as PostScope;
-use Cache;
+use Dot\Seo\Models\SEO;
+use Dot\Tags\Models\Tag;
+use Dot\Users\Models\User;
 
 
 /**
@@ -22,20 +22,17 @@ class Post extends Model
 {
 
     /**
+     * @var bool
+     */
+    public $timestamps = true;
+    /**
      * @var string
      */
     protected $table = 'posts';
-
     /**
      * @var string
      */
     protected $primaryKey = 'id';
-
-    /**
-     * @var bool
-     */
-    public $timestamps = true;
-
     /**
      * @var array
      */
@@ -67,6 +64,17 @@ class Post extends Model
         'title' => 'required'
     ];
 
+    /**
+     * The "booting" method of the model.
+     *
+     * @return void
+     */
+    protected static function boot()
+    {
+        parent::boot();
+
+        static::addGlobalScope(new PostScope);
+    }
 
     /**
      * Status scope
@@ -142,15 +150,6 @@ class Post extends Model
     }
 
     /**
-     * Tags relation
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function tags()
-    {
-        return $this->belongsToMany(Tag::class, "posts_tags", "post_id", "tag_id");
-    }
-
-    /**
      * Blocks relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
@@ -194,6 +193,15 @@ class Post extends Model
     }
 
     /**
+     * Tags relation
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function tags()
+    {
+        return $this->belongsToMany(Tag::class, "posts_tags", "post_id", "tag_id");
+    }
+
+    /**
      * Sync blocks
      * @param $blks
      */
@@ -215,17 +223,5 @@ class Post extends Model
             $block->removePost($this);
         }
 
-    }
-
-    /**
-     * The "booting" method of the model.
-     *
-     * @return void
-     */
-    protected static function boot()
-    {
-        parent::boot();
-
-        static::addGlobalScope(new PostScope);
     }
 }

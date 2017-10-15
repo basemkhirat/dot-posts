@@ -29,9 +29,9 @@
             <div class="col-lg-8 col-md-6 col-sm-6 col-xs-12 text-right">
 
                 @if ($post->id)
-                <a href="{{ route("admin.posts.create") }}" class="btn btn-primary btn-labeled btn-main"> <span
-                        class="btn-label icon fa fa-plus"></span>
-                    {{ trans("posts::posts.add_new") }}</a>
+                    <a href="{{ route("admin.posts.create") }}" class="btn btn-primary btn-labeled btn-main"> <span
+                            class="btn-label icon fa fa-plus"></span>
+                        {{ trans("posts::posts.add_new") }}</a>
                 @endif
 
                 <button type="submit" class="btn btn-flat btn-danger btn-main">
@@ -87,22 +87,22 @@
                             <div class="form-group meta-rows">
 
                                 @foreach ($post->meta as $meta)
-                                <div class="meta-row">
+                                    <div class="meta-row">
 
-                                    <input type="text" name="custom_names[]" value="{{ $meta->name }}"
-                                           class="form-control input-md pull-left custom-field-name"
-                                           placeholder="{{ trans("posts::posts.custom_name") }}"/>
+                                        <input type="text" name="custom_names[]" value="{{ $meta->name }}"
+                                               class="form-control input-md pull-left custom-field-name"
+                                               placeholder="{{ trans("posts::posts.custom_name") }}"/>
 
-                                    <textarea name="custom_values[]"
-                                              class="form-control input-lg pull-left custom-field-value"
-                                              rows="1"
-                                              placeholder="{{ trans("posts::posts.custom_value") }}">{{ $meta->value }}</textarea>
+                                        <textarea name="custom_values[]"
+                                                  class="form-control input-lg pull-left custom-field-value"
+                                                  rows="1"
+                                                  placeholder="{{ trans("posts::posts.custom_value") }}">{{ $meta->value }}</textarea>
 
-                                    <a class="remove-custom-field pull-right" href="javascript:void(0)">
-                                        <i class="fa fa-times text-navy"></i>
-                                    </a>
+                                        <a class="remove-custom-field pull-right" href="javascript:void(0)">
+                                            <i class="fa fa-times text-navy"></i>
+                                        </a>
 
-                                </div>
+                                    </div>
                                 @endforeach
 
                                 <div class="meta-row">
@@ -205,7 +205,7 @@
                                        for="input-status">{{ trans("posts::posts.attributes.status") }}</label>
                                 <div class="col-sm-3">
                                     <input @if (@Request::old("status", $post->status)) checked="checked" @endif
-                                           type="checkbox" id="input-status" name="status" value="1"
+                                    type="checkbox" id="input-status" name="status" value="1"
                                            class="status-switcher switcher-sm">
                                 </div>
                             </div>
@@ -231,15 +231,15 @@
                             <div class="form-group" style="margin-bottom:0px">
 
                                 @foreach (config("posts.formats") as $format => $icon)
-                                <div class="radio" style="margin-top: 0;">
-                                    <label>
-                                        <input type="radio" name="format" value="{{ $format }}"
-                                               class="i-checks"
-                                               @if ((!$post->id and $format == "post") or ($post and $post->format == $format)) checked @endif>&nbsp;
-                                        <i class="fa {{ $icon }}"></i>&nbsp;
-                                        <span class="lbl">{{ trans('posts::posts.format_' . $format) }}</span>
-                                    </label>
-                                </div>
+                                    <div class="radio" style="margin-top: 0;">
+                                        <label>
+                                            <input type="radio" name="format" value="{{ $format }}"
+                                                   class="i-checks"
+                                                   @if ((!$post->id and $format == "post") or ($post and $post->format == $format)) checked @endif>&nbsp;
+                                            <i class="fa {{ $icon }}"></i>&nbsp;
+                                            <span class="lbl">{{ trans('posts::posts.format_' . $format) }}</span>
+                                        </label>
+                                    </div>
                                 @endforeach
                             </div>
 
@@ -255,22 +255,22 @@
                         <div class="panel-body">
 
                             @if (Dot\Categories\Models\Category::count())
-                            <ul class='tree-views'>
-                                <?php
-                                echo Dot\Categories\Models\Category::tree(array(
-                                "row" => function ($row, $depth) use ($post, $post_categories) {
-                                $html = "<li><div class='tree-row checkbox i-checks'><a class='expand' href='javascript:void(0)'>+</a> <label><input type='checkbox' ";
-                                if ($post and in_array($row->id, $post_categories->pluck("id")->toArray())) {
-                                $html .= 'checked="checked"';
-                                }
-                                $html .= "name='categories[]' value='" . $row->id . "'> &nbsp;" . $row->name . "</label></div>";
-                                return $html;
-                                }
-                                ));
-                                ?>
-                            </ul>
+                                <ul class='tree-views'>
+                                    <?php
+                                    echo Dot\Categories\Models\Category::tree(array(
+                                        "row" => function ($row, $depth) use ($post, $post_categories) {
+                                            $html = "<li><div class='tree-row checkbox i-checks'><a class='expand' href='javascript:void(0)'>+</a> <label><input type='checkbox' ";
+                                            if ($post and in_array($row->id, $post_categories->pluck("id")->toArray())) {
+                                                $html .= 'checked="checked"';
+                                            }
+                                            $html .= "name='categories[]' value='" . $row->id . "'> &nbsp;" . $row->name . "</label></div>";
+                                            return $html;
+                                        }
+                                    ));
+                                    ?>
+                                </ul>
                             @else
-                            {{ trans("categories::categories.no_records") }}
+                                {{ trans("categories::categories.no_records") }}
                             @endif
                         </div>
                     </div>
@@ -282,22 +282,23 @@
                         </div>
                         <div class="panel-body">
                             @if (Dot\Blocks\Models\Block::count())
-                            <ul class='tree-views'>
-                                @foreach(Dot\Blocks\Models\Block::all() as $block)
-                                <li>
-                                    <div class='tree-row checkbox i-checks'>
-                                        <label>
-                                            <input type='checkbox'
-                                                @if ($post and in_array($block->id, $post_blocks->pluck("id")->toArray())) checked="checked" @endif
-                                                name='blocks[]'
-                                                value='{{ $block->id }}'>
-                                            &nbsp; {{ $block->name }}
-                                        </label>
-                                    </div>
-                                @endforeach
-                            </ul>
+                                <ul class='tree-views'>
+                                    @foreach(Dot\Blocks\Models\Block::all() as $block)
+                                        <li>
+                                            <div class='tree-row checkbox i-checks'>
+                                                <label>
+                                                    <input type='checkbox'
+                                                           @if ($post and in_array($block->id, $post_blocks->pluck("id")->toArray())) checked="checked"
+                                                           @endif
+                                                           name='blocks[]'
+                                                           value='{{ $block->id }}'>
+                                                    &nbsp; {{ $block->name }}
+                                                </label>
+                                            </div>
+                                    @endforeach
+                                </ul>
                             @else
-                            {{ trans("posts::posts.no_blocks") }}
+                                {{ trans("posts::posts.no_blocks") }}
                             @endif
                         </div>
                     </div>
@@ -320,16 +321,16 @@
 
                             <div class="post_galleries">
                                 @if ($post)
-                                @foreach ($post_galleries->toArray() as $gallery)
-                                <div class="iwell post_gallery"
-                                     data-gallery-id="{{ $gallery["id"] }}">{{ $gallery["name"] }}
-                                    <input type="hidden" name="galleries[]" value="{{ $gallery["id"] }}"/>
-                                    <a href="javascript:void(0)"
-                                       class="remove_gallery pull-right text-navy">
-                                       <i class="fa fa-times"></i>
-                                    </a>
-                                </div>
-                                @endforeach
+                                    @foreach ($post_galleries->toArray() as $gallery)
+                                        <div class="iwell post_gallery"
+                                             data-gallery-id="{{ $gallery["id"] }}">{{ $gallery["name"] }}
+                                            <input type="hidden" name="galleries[]" value="{{ $gallery["id"] }}"/>
+                                            <a href="javascript:void(0)"
+                                               class="remove_gallery pull-right text-navy">
+                                                <i class="fa fa-times"></i>
+                                            </a>
+                                        </div>
+                                    @endforeach
                                 @endif
 
                             </div>

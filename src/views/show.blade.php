@@ -83,17 +83,17 @@
                             <select name="block_id" class="form-control chosen-select chosen-rtl">
                                 <option value="">{{ trans("posts::posts.all_blocks") }}</option>
                                 @foreach(Dot\Blocks\Models\Block::all() as $block)
-                                <option @if (Request::get("block_id") == $block->id) selected='selected' @endif
-                                        value="{{ $block->id }}">{{ $block->name }}</option>
+                                    <option @if (Request::get("block_id") == $block->id) selected='selected' @endif
+                                    value="{{ $block->id }}">{{ $block->name }}</option>
                                 @endforeach
                             </select>
 
                             <select name="format" class="form-control chosen-select chosen-rtl">
                                 <option value="">{{ trans("posts::posts.all_formats") }}</option>
                                 @foreach (config("posts.formats") as $format => $icon)
-                                <option @if (Request::get("format") == $format) selected='selected' @endif
-                                value="{{ $format }}">
-                                    {{ trans("posts::posts.format_" . $format) }}</option>
+                                    <option @if (Request::get("format") == $format) selected='selected' @endif
+                                    value="{{ $format }}">
+                                        {{ trans("posts::posts.format_" . $format) }}</option>
                                 @endforeach
                             </select>
 
@@ -144,140 +144,140 @@
                     </div>
                     <div class="ibox-content">
                         @if (count($posts))
-                        <div class="row">
-                            <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12 action-box">
+                            <div class="row">
+                                <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12 action-box">
 
-                                <select name="action" class="form-control pull-left">
-                                    <option value="-1"
-                                            selected="selected">{{ trans("posts::posts.bulk_actions") }}</option>
-                                    <option value="delete">{{ trans("posts::posts.delete") }}</option>
-                                    <option value="activate">{{ trans("posts::posts.activate") }}</option>
-                                    <option value="deactivate">{{ trans("posts::posts.deactivate") }}</option>
-                                </select>
+                                    <select name="action" class="form-control pull-left">
+                                        <option value="-1"
+                                                selected="selected">{{ trans("posts::posts.bulk_actions") }}</option>
+                                        <option value="delete">{{ trans("posts::posts.delete") }}</option>
+                                        <option value="activate">{{ trans("posts::posts.activate") }}</option>
+                                        <option value="deactivate">{{ trans("posts::posts.deactivate") }}</option>
+                                    </select>
 
-                                <button type="submit"
-                                        class="btn btn-primary pull-right">{{ trans("posts::posts.apply") }}</button>
+                                    <button type="submit"
+                                            class="btn btn-primary pull-right">{{ trans("posts::posts.apply") }}</button>
 
-                            </div>
+                                </div>
 
-                            <div class="col-lg-6 col-md-4 hidden-sm hidden-xs"></div>
+                                <div class="col-lg-6 col-md-4 hidden-sm hidden-xs"></div>
 
-                            <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
-                                <select class="form-control per_page_filter">
-                                    <option value="" selected="selected">-- {{ trans("posts::posts.per_page") }}
-                                        --
-                                    </option>
-                                    @foreach (array(10, 20, 30, 40) as $num)
-                                    <option
-                                        value="{{ $num }}"
-                                        @if ($num == $per_page) selected="selected" @endif>{{ $num }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="table-responsive">
-                            <table cellpadding="0" cellspacing="0" border="0" class="table table-striped">
-                                <thead>
-                                <tr>
-                                    <th style="width:35px">
-                                        <input type="checkbox" class="i-checks check_all" name="ids[]"/>
-                                    </th>
-                                    <th>{{ trans("posts::posts.attributes.title") }}</th>
-                                    <th>{{ trans("posts::posts.attributes.created_at") }}</th>
-                                    <th>{{ trans("posts::posts.user") }}</th>
-                                    <th>{{ trans("posts::posts.tags") }}</th>
-                                    <th>{{ trans("posts::posts.attributes.status") }}</th>
-                                    <th>{{ trans("posts::posts.actions") }}</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach ($posts as $post)
-                                <tr>
-
-                                    <td>
-                                        <input type="checkbox" class="i-checks" name="id[]"
-                                               value="{{ $post->id }}"/>
-                                    </td>
-
-                                    <td>
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="{{ trans("posts::posts.edit") }}" class="text-navy"
-                                           href="{{ route("admin.posts.edit", array("id" => $post->id)) }}">
-                                            <strong>{{ $post->title }}</strong>
-                                        </a>
-
-                                    </td>
-
-                                    <td>
-                                        <small>{{ $post->created_at->render() }}</small>
-                                    </td>
-
-                                    <td>
-                                        <a href="?user_id={{ @$post->user->id }}" class="text-navy">
-                                            <small> {{ @$post->user->first_name }}</small>
-                                        </a>
-                                    </td>
-
-                                    <td>
-                                        @if (count($post->tags))
-                                        @foreach ($post->tags as $tag)
-                                        <a href="?tag_id={{ $tag->id }}" class="text-navy">
-                                            <span class="badge badge-primary">{{ $tag->name }}</span>
-                                        </a>
+                                <div class="col-lg-3 col-md-4 col-sm-12 col-xs-12">
+                                    <select class="form-control per_page_filter">
+                                        <option value="" selected="selected">-- {{ trans("posts::posts.per_page") }}
+                                            --
+                                        </option>
+                                        @foreach (array(10, 20, 30, 40) as $num)
+                                            <option
+                                                value="{{ $num }}"
+                                                @if ($num == $per_page) selected="selected" @endif>{{ $num }}</option>
                                         @endforeach
-                                        @else
-                                        -
-                                        @endif
-                                    </td>
-
-                                    <td>
-                                        @if ($post->status)
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="{{ trans("posts::posts.activated") }}" class="ask"
-                                           message="{{ trans('posts::posts.sure_deactivate') }}"
-                                           href="{{ URL::route("admin.posts.status", array("id" => $post->id, "status" => 0)) }}">
-                                            <i class="fa fa-toggle-on text-success"></i>
-                                        </a>
-                                        @else
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="{{ trans("posts::posts.deactivated") }}" class="ask"
-                                           message="{{ trans('posts::posts.sure_activate') }}"
-                                           href="{{ URL::route("admin.posts.status", array("id" => $post->id, "status" => 1)) }}">
-                                            <i class="fa fa-toggle-off text-danger"></i>
-                                        </a>
-                                        @endif
-                                    </td>
-
-                                    <td class="center">
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="{{ trans("posts::posts.edit") }}"
-                                           href="{{ route("admin.posts.edit", array("id" => $post->id)) }}">
-                                            <i class="fa fa-pencil text-navy"></i>
-                                        </a>
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="{{ trans("posts::posts.delete") }}" class="delete_user ask"
-                                           message="{{ trans("posts::posts.sure_delete") }}"
-                                           href="{{ URL::route("admin.posts.delete", array("id" => $post->id)) }}">
-                                            <i class="fa fa-times text-navy"></i>
-                                        </a>
-                                    </td>
-                                </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-12 text-center">
-                                {{ trans("posts::posts.page") }}
-                                {{ $posts->currentPage() }}
-                                {{ trans("posts::posts.of") }}
-                                {{ $posts->lastPage() }}
+                                    </select>
+                                </div>
                             </div>
-                            <div class="col-lg-12 text-center">
-                                {{ $posts->appends(Request::all())->render() }}
+
+                            <div class="table-responsive">
+                                <table cellpadding="0" cellspacing="0" border="0" class="table table-striped">
+                                    <thead>
+                                    <tr>
+                                        <th style="width:35px">
+                                            <input type="checkbox" class="i-checks check_all" name="ids[]"/>
+                                        </th>
+                                        <th>{{ trans("posts::posts.attributes.title") }}</th>
+                                        <th>{{ trans("posts::posts.attributes.created_at") }}</th>
+                                        <th>{{ trans("posts::posts.user") }}</th>
+                                        <th>{{ trans("posts::posts.tags") }}</th>
+                                        <th>{{ trans("posts::posts.attributes.status") }}</th>
+                                        <th>{{ trans("posts::posts.actions") }}</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach ($posts as $post)
+                                        <tr>
+
+                                            <td>
+                                                <input type="checkbox" class="i-checks" name="id[]"
+                                                       value="{{ $post->id }}"/>
+                                            </td>
+
+                                            <td>
+                                                <a data-toggle="tooltip" data-placement="bottom"
+                                                   title="{{ trans("posts::posts.edit") }}" class="text-navy"
+                                                   href="{{ route("admin.posts.edit", array("id" => $post->id)) }}">
+                                                    <strong>{{ $post->title }}</strong>
+                                                </a>
+
+                                            </td>
+
+                                            <td>
+                                                <small>{{ $post->created_at->render() }}</small>
+                                            </td>
+
+                                            <td>
+                                                <a href="?user_id={{ @$post->user->id }}" class="text-navy">
+                                                    <small> {{ @$post->user->first_name }}</small>
+                                                </a>
+                                            </td>
+
+                                            <td>
+                                                @if (count($post->tags))
+                                                    @foreach ($post->tags as $tag)
+                                                        <a href="?tag_id={{ $tag->id }}" class="text-navy">
+                                                            <span class="badge badge-primary">{{ $tag->name }}</span>
+                                                        </a>
+                                                    @endforeach
+                                                @else
+                                                    -
+                                                @endif
+                                            </td>
+
+                                            <td>
+                                                @if ($post->status)
+                                                    <a data-toggle="tooltip" data-placement="bottom"
+                                                       title="{{ trans("posts::posts.activated") }}" class="ask"
+                                                       message="{{ trans('posts::posts.sure_deactivate') }}"
+                                                       href="{{ URL::route("admin.posts.status", array("id" => $post->id, "status" => 0)) }}">
+                                                        <i class="fa fa-toggle-on text-success"></i>
+                                                    </a>
+                                                @else
+                                                    <a data-toggle="tooltip" data-placement="bottom"
+                                                       title="{{ trans("posts::posts.deactivated") }}" class="ask"
+                                                       message="{{ trans('posts::posts.sure_activate') }}"
+                                                       href="{{ URL::route("admin.posts.status", array("id" => $post->id, "status" => 1)) }}">
+                                                        <i class="fa fa-toggle-off text-danger"></i>
+                                                    </a>
+                                                @endif
+                                            </td>
+
+                                            <td class="center">
+                                                <a data-toggle="tooltip" data-placement="bottom"
+                                                   title="{{ trans("posts::posts.edit") }}"
+                                                   href="{{ route("admin.posts.edit", array("id" => $post->id)) }}">
+                                                    <i class="fa fa-pencil text-navy"></i>
+                                                </a>
+                                                <a data-toggle="tooltip" data-placement="bottom"
+                                                   title="{{ trans("posts::posts.delete") }}" class="delete_user ask"
+                                                   message="{{ trans("posts::posts.sure_delete") }}"
+                                                   href="{{ URL::route("admin.posts.delete", array("id" => $post->id)) }}">
+                                                    <i class="fa fa-times text-navy"></i>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
                             </div>
-                        </div>
+                            <div class="row">
+                                <div class="col-lg-12 text-center">
+                                    {{ trans("posts::posts.page") }}
+                                    {{ $posts->currentPage() }}
+                                    {{ trans("posts::posts.of") }}
+                                    {{ $posts->lastPage() }}
+                                </div>
+                                <div class="col-lg-12 text-center">
+                                    {{ $posts->appends(Request::all())->render() }}
+                                </div>
+                            </div>
                         @else
                             {{ trans("posts::posts.no_records") }}
                         @endif

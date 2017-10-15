@@ -100,6 +100,73 @@ class PostsController extends Controller
         return View::make("posts::show", $this->data);
     }
 
+    /**
+     * Delete post by id
+     * @return mixed
+     */
+    public function delete()
+    {
+        $ids = Request::get("id");
+
+        $ids = is_array($ids) ? $ids : [$ids];
+
+        foreach ($ids as $ID) {
+
+            $post = Post::findOrFail($ID);
+
+            // Fire deleting action
+
+            Action::fire("post.deleting", $post);
+
+            $post->tags()->detach();
+            $post->categories()->detach();
+            $post->galleries()->detach();
+            $post->blocks()->detach();
+
+            $post->delete();
+
+            // Fire deleted action
+
+            Action::fire("post.deleted", $post);
+        }
+
+        return Redirect::back()->with("message", trans("posts::posts.events.deleted"));
+    }
+
+    /**
+     * Activating / Deactivating post by id
+     * @param $status
+     * @return mixed
+     */
+    public function status($status)
+    {
+        $ids = Request::get("id");
+
+        $ids = is_array($ids) ? $ids : [$ids];
+
+        foreach ($ids as $id) {
+
+            $post = Post::findOrFail($id);
+
+            // Fire saving action
+            Action::fire("post.saving", $post);
+
+            $post->status = $status;
+            $post->save();
+
+            // Fire saved action
+
+            Action::fire("post.saved", $post);
+        }
+
+        if ($status) {
+            $message = trans("posts::posts.events.activated");
+        } else {
+            $message = trans("posts::posts.events.deactivated");
+        }
+
+        return Redirect::back()->with("message", $message);
+    }
 
     /**
      * Create a new post
@@ -233,74 +300,6 @@ class PostsController extends Controller
         $this->data["post"] = $post;
 
         return View::make("posts::edit", $this->data);
-    }
-
-    /**
-     * Delete post by id
-     * @return mixed
-     */
-    public function delete()
-    {
-        $ids = Request::get("id");
-
-        $ids = is_array($ids) ? $ids : [$ids];
-
-        foreach ($ids as $ID) {
-
-            $post = Post::findOrFail($ID);
-
-            // Fire deleting action
-
-            Action::fire("post.deleting", $post);
-
-            $post->tags()->detach();
-            $post->categories()->detach();
-            $post->galleries()->detach();
-            $post->blocks()->detach();
-
-            $post->delete();
-
-            // Fire deleted action
-
-            Action::fire("post.deleted", $post);
-        }
-
-        return Redirect::back()->with("message", trans("posts::posts.events.deleted"));
-    }
-
-    /**
-     * Activating / Deactivating post by id
-     * @param $status
-     * @return mixed
-     */
-    public function status($status)
-    {
-        $ids = Request::get("id");
-
-        $ids = is_array($ids) ? $ids : [$ids];
-
-        foreach ($ids as $id) {
-
-            $post = Post::findOrFail($id);
-
-            // Fire saving action
-            Action::fire("post.saving", $post);
-
-            $post->status = $status;
-            $post->save();
-
-            // Fire saved action
-
-            Action::fire("post.saved", $post);
-        }
-
-        if ($status) {
-            $message = trans("posts::posts.events.activated");
-        } else {
-            $message = trans("posts::posts.events.deactivated");
-        }
-
-        return Redirect::back()->with("message", $message);
     }
 
 }

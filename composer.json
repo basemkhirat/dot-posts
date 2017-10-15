@@ -1,27 +1,24 @@
 {
-
     "name": "dot/posts",
-
-    "description": "The posts module of dot/cms",
-
-    "keywords": ["dotcms", "framework", "laravel", "cms", "modules", "plugins"],
-
+    "description": "The posts plugin of dot/platform",
+    "keywords": [
+        "framework",
+        "laravel",
+        "cms",
+        "plugins",
+        "platform",
+        "dot",
+        "posts"
+    ],
     "license": "MIT",
-
     "type": "package",
-
     "require": {
         "dot/platform": "0.4.*",
-        "dot/media": "dev-master",
-        "dot/users": "dev-master",
         "dot/seo": "dev-master",
         "dot/tags": "dev-master",
         "dot/blocks": "dev-master",
-        "dot/categories": "dev-master",
-        "dot/galleries": "dev-master",
-        "dot/auth": "dev-master"
+        "dot/categories": "dev-master"
     },
-
     "autoload": {
         "psr-4": {
             "Dot\\Posts\\": "src"
