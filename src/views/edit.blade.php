@@ -190,7 +190,9 @@
 
                     </div>
 
-                    <?php Action::render("post.form.featured", $post) ?>
+                    @foreach(Action::fire("post.form.featured") as $output)
+                        {!! $output !!}
+                    @endforeach
 
                 </div>
                 <div class="col-md-4">
@@ -352,7 +354,9 @@
                         </div>
                     </div>
 
-                    <?php Action::render("post.form.sidebar", $post) ?>
+                    @foreach(Action::fire("post.form.sidebar") as $output)
+                        {!! $output !!}
+                    @endforeach
 
                 </div>
 
@@ -365,7 +369,7 @@
 @stop
 
 
-@push("header")
+@section("head")
 
     <link href="{{ assets("admin::tagit") }}/jquery.tagit.css" rel="stylesheet" type="text/css">
     <link href="{{ assets("admin::tagit") }}/tagit.ui-zendesk.css" rel="stylesheet" type="text/css">
@@ -401,9 +405,9 @@
 
     </style>
 
-@endpush
+@stop
 
-@push("footer")
+@section("footer")
 
     <script type="text/javascript" src="{{ assets("admin::tagit") }}/tag-it.js"></script>
     <script type="text/javascript" src="{{ assets('admin::js/plugins/moment/moment.min.js') }}"></script>
@@ -645,4 +649,4 @@
 
     </script>
 
-@endpush
+@stop

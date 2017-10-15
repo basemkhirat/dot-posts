@@ -51,7 +51,7 @@
 
 
 
-@push("footer")
+@section("footer")
 
     <script src="<?php echo assets("admin::") ?>/js/plugins/chartJs/Chart.min.js"></script>
 
@@ -96,4 +96,4 @@
         });
     </script>
 
-@endpush
+@stop

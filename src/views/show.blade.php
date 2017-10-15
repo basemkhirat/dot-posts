@@ -289,14 +289,14 @@
 
 @stop
 
-@push("header")
+@section("head")
 
     <link href="{{ assets('admin::css/plugins/datetimepicker/bootstrap-datetimepicker.min.css') }}"
           rel="stylesheet" type="text/css">
 
-@endpush
+@stop
 
-@push("footer")
+@section("footer")
 
     <script type="text/javascript" src="{{ assets('admin::js/plugins/moment/moment.min.js') }}"></script>
     <script type="text/javascript"
@@ -352,5 +352,5 @@
 
     </script>
 
-@endpush
+@stop
 
