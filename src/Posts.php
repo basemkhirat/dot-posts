@@ -9,6 +9,7 @@ use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
 use Dot\Platform\Facades\Action;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Request;
 use Navigation;
 use URL;
 
@@ -21,8 +22,7 @@ class Posts extends \Dot\Platform\Plugin
     protected $dependencies = [
         "categories" => \Dot\Categories\Categories::class,
         "tags" => \Dot\Tags\Tags::class,
-        "blocks" => \Dot\Blocks\Blocks::class,
-        "seo" => \Dot\SEO\SEO::class,
+        "blocks" => \Dot\Blocks\Blocks::class
     ];
 
     /**
