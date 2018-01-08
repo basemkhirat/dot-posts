@@ -7,6 +7,7 @@ use Dot\Galleries\Models\Gallery;
 use Dot\Posts\Models\Post;
 use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
+use Dot\Platform\Facades\Action;
 use Illuminate\Support\Facades\Auth;
 use Navigation;
 use URL;
