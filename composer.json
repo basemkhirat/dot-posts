@@ -14,10 +14,10 @@
     "type": "package",
     "require": {
         "dot/platform": "0.4.*",
-        "dot/seo": "dev-master",
-        "dot/tags": "dev-master",
-        "dot/blocks": "dev-master",
-        "dot/categories": "dev-master"
+        "dot/seo": "*",
+        "dot/tags": "*",
+        "dot/blocks": "*",
+        "dot/categories": "*"
     },
     "autoload": {
         "psr-4": {

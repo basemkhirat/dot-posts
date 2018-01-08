@@ -14,6 +14,16 @@ use URL;
 class Posts extends \Dot\Platform\Plugin
 {
 
+    /*
+     * @var array
+     */
+    protected $dependencies = [
+        "categories" => \Dot\Categories\Categories::class,
+        "tags" => \Dot\Tags\Tags::class,
+        "blocks" => \Dot\Blocks\Blocks::class,
+        "seo" => \Dot\SEO\SEO::class,
+    ];
+
     /**
      * @var array
      */
