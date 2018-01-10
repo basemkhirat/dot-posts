@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 
 class CreatePostsTable extends Migration
 {
-    /**
+    /*
      * Run the migrations.
      *
      * @return void
@@ -31,7 +31,7 @@ class CreatePostsTable extends Migration
 
     }
 
-    /**
+    /*
      * Reverse the migrations.
      *
      * @return void

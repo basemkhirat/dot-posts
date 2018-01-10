@@ -25,14 +25,14 @@ class Posts extends \Dot\Platform\Plugin
         "blocks" => \Dot\Blocks\Blocks::class
     ];
 
-    /**
+    /*
      * @var array
      */
     protected $permissions = [
         "manage"
     ];
 
-    /**
+    /*
      *  initialize plugin
      */
     function boot()
