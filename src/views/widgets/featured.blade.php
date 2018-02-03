@@ -2,43 +2,40 @@
 
     <div class="col-sm-3">
         <h2><?php echo Config::get("site_title"); ?></h2>
-        <small><?php echo trans("dashboard::dashboard.welcome") ?></small>
+        <small><?php echo trans("posts::widget.welcome") ?> {{ ucfirst(Auth::user()->first_name) }} </small>
+
+        <br/><br/><br/>
+
         <ul class="list-group clear-list m-t">
-            <li class="list-group-item fist-item">
-                <span class="label label-primary pull-right">
-                    <?php echo $news_count; ?>
-                </span>
-                <?php echo trans("dashboard::dashboard.news"); ?>
-            </li>
             <li class="list-group-item">
                 <span class="label label-primary pull-right">
                     <?php echo $articles_count; ?>
                 </span>
-                <?php echo trans("dashboard::dashboard.articles"); ?>
+                <?php echo trans("posts::widget.articles"); ?>
             </li>
-            <li class="list-group-item">
+            <li class="list-group-item fist-item">
                 <span class="label label-primary pull-right">
-                    <?php echo $galleries_count; ?>
+                    <?php echo $videos_count; ?>
                 </span>
-                <?php echo trans("dashboard::dashboard.galleries"); ?>
+                <?php echo trans("posts::widget.videos"); ?>
             </li>
             <li class="list-group-item">
                 <span class="label label-primary pull-right">
                     <?php echo $users_count; ?>
                 </span>
-                <?php echo trans("dashboard::dashboard.users"); ?>
+                <?php echo trans("posts::widget.users"); ?>
             </li>
             <li class="list-group-item">
                 <span class="label label-primary pull-right">
                     <?php echo $categories_count; ?>
                 </span>
-                <?php echo trans("dashboard::dashboard.categories"); ?>
+                <?php echo trans("posts::widget.categories"); ?>
             </li>
             <li class="list-group-item">
                 <span class="label label-primary pull-right">
                     <?php echo $tags_count; ?>
                 </span>
-                <?php echo trans("dashboard::dashboard.tags"); ?>
+                <?php echo trans("posts::widget.tags"); ?>
             </li>
         </ul>
     </div>
@@ -63,12 +60,12 @@
                 datasets: [
                     {
                         label: "الأخبار",
-                        fillColor: "rgba(26,179,148,0.5)",
-                        strokeColor: "rgba(26,179,148,0.7)",
-                        pointColor: "rgba(26,179,148,1)",
+                        fillColor: '{{ Auth::user()->color == "blue" ? "#1e8cbe" : "#1ab394" }}',
+                        strokeColor: "#ccc",
+                        pointColor: "#ccc",
                         pointStrokeColor: "#fff",
                         pointHighlightFill: "#fff",
-                        pointHighlightStroke: "rgba(26,179,148,1)",
+                        pointHighlightStroke: "ccc",
                         data: [<?php echo join(', ', array_values($posts_charts)); ?>]
                     }
                 ]

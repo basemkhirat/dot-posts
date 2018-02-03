@@ -12,21 +12,21 @@ use Request;
 use View;
 
 
-/*
+/**
  * Class PostsController
  * @package Dot\Posts\Controllers
  */
 class PostsController extends Controller
 {
 
-    /*
+    /**
      * View payload
      * @var array
      */
     protected $data = [];
 
 
-    /*
+    /**
      * Show all posts
      * @return mixed
      */
@@ -100,7 +100,7 @@ class PostsController extends Controller
         return View::make("posts::show", $this->data);
     }
 
-    /*
+    /**
      * Delete post by id
      * @return mixed
      */
@@ -133,7 +133,7 @@ class PostsController extends Controller
         return Redirect::back()->with("message", trans("posts::posts.events.deleted"));
     }
 
-    /*
+    /**
      * Activating / Deactivating post by id
      * @param $status
      * @return mixed
@@ -168,7 +168,7 @@ class PostsController extends Controller
         return Redirect::back()->with("message", $message);
     }
 
-    /*
+    /**
      * Create a new post
      * @return mixed
      */
@@ -237,7 +237,7 @@ class PostsController extends Controller
         return View::make("posts::edit", $this->data);
     }
 
-    /*
+    /**
      * Edit post by id
      * @param $id
      * @return mixed

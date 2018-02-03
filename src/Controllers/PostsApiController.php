@@ -6,13 +6,13 @@ use Dot\Platform\APIController;
 use Dot\Posts\Models\Post;
 use Illuminate\Http\Request;
 
-/*
+/**
  * Class PostsApiController
  */
 class PostsApiController extends APIController
 {
 
-    /*
+    /**
      * PostsApiController constructor.
      */
     function __construct(Request $request)
@@ -21,7 +21,7 @@ class PostsApiController extends APIController
         $this->middleware("permission:posts.manage");
     }
 
-    /*
+    /**
      * List posts
      * @param int $id (optional) The object identifier.
      * @param string $lang (default: user locale) The lang code.
@@ -97,7 +97,7 @@ class PostsApiController extends APIController
     }
 
 
-    /*
+    /**
      * Create a new post
      * @param string $title (required) The post title.
      * @param string $content (optional) The post content.
@@ -155,7 +155,7 @@ class PostsApiController extends APIController
 
     }
 
-    /*
+    /**
      * Update post by id
      * @param int $id (required) The user id.
      * @param string $title (optional) The post title.
@@ -210,7 +210,7 @@ class PostsApiController extends APIController
 
     }
 
-    /*
+    /**
      * Update post views by id
      * @param int $id (required) The post id.
      * @return \Illuminate\Http\JsonResponse
@@ -236,7 +236,7 @@ class PostsApiController extends APIController
 
     }
 
-    /*
+    /**
      * Delete post by id
      * @param int $id (required) The post id.
      * @return \Illuminate\Http\JsonResponse

@@ -4,6 +4,7 @@ return [
     'module' => 'Posts',
 
     'posts' => 'Posts',
+    'videos' => 'Videos',
     'post' => 'post',
     'add_new' => 'Add New Post',
     'edit' => 'Edit post',

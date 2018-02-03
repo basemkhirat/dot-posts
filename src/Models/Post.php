@@ -14,57 +14,57 @@ use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
 
 
-/*
+/**
  * Class Post
  * @package Dot\Posts\Models
  */
 class Post extends Model
 {
 
-    /*
+    /**
      * @var bool
      */
     public $timestamps = true;
-    /*
+    /**
      * @var string
      */
     protected $table = 'posts';
-    /*
+    /**
      * @var string
      */
     protected $primaryKey = 'id';
-    /*
+    /**
      * @var array
      */
     protected $searchable = ['title', 'excerpt', 'content'];
 
-    /*
+    /**
      * @var int
      */
     protected $perPage = 20;
 
-    /*
+    /**
      * @var array
      */
     protected $sluggable = [
         'slug' => 'title',
     ];
 
-    /*
+    /**
      * @var array
      */
     protected $creatingRules = [
         'title' => 'required'
     ];
 
-    /*
+    /**
      * @var array
      */
     protected $updatingRules = [
         'title' => 'required'
     ];
 
-    /*
+    /**
      * The "booting" method of the model.
      *
      * @return void
@@ -76,7 +76,7 @@ class Post extends Model
         static::addGlobalScope(new PostScope);
     }
 
-    /*
+    /**
      * Status scope
      * @param $query
      * @param $status
@@ -94,7 +94,7 @@ class Post extends Model
         }
     }
 
-    /*
+    /**
      * Format scope
      * @param $query
      * @param $format
@@ -104,7 +104,7 @@ class Post extends Model
         $query->where("format", $format);
     }
 
-    /*
+    /**
      * Meta relation
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -113,7 +113,7 @@ class Post extends Model
         return $this->hasMany(PostMeta::class);
     }
 
-    /*
+    /**
      * Seo relation
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -122,7 +122,7 @@ class Post extends Model
         return $this->hasOne(SEO::class);
     }
 
-    /*
+    /**
      * Image relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -131,7 +131,7 @@ class Post extends Model
         return $this->hasOne(Media::class, "id", "image_id");
     }
 
-    /*
+    /**
      * Media relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -140,7 +140,7 @@ class Post extends Model
         return $this->hasOne(Media::class, "id", "media_id")->where("type", "video");
     }
 
-    /*
+    /**
      * User relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -149,7 +149,7 @@ class Post extends Model
         return $this->hasOne(User::class, "id", "user_id");
     }
 
-    /*
+    /**
      * Blocks relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
@@ -158,7 +158,7 @@ class Post extends Model
         return $this->belongsToMany(Block::class, "posts_blocks", "post_id", "block_id");
     }
 
-    /*
+    /**
      * Categories relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
@@ -167,7 +167,7 @@ class Post extends Model
         return $this->belongsToMany(Category::class, "posts_categories", "post_id", "category_id");
     }
 
-    /*
+    /**
      * Galleries relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
@@ -176,7 +176,7 @@ class Post extends Model
         return $this->belongsToMany(Gallery::class, "posts_galleries", "post_id", "gallery_id");
     }
 
-    /*
+    /**
      * Sync tags
      * @param $tags
      */
@@ -192,7 +192,7 @@ class Post extends Model
         $this->tags()->sync($tag_ids);
     }
 
-    /*
+    /**
      * Tags relation
      * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
      */
@@ -201,7 +201,7 @@ class Post extends Model
         return $this->belongsToMany(Tag::class, "posts_tags", "post_id", "tag_id");
     }
 
-    /*
+    /**
      * Sync blocks
      * @param $blks
      */
