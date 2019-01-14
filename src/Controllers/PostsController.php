@@ -3,7 +3,7 @@
 namespace Dot\Posts\Controllers;
 
 use Action;
-use Illuminate\Support\Facades\Auth;
+use Dot\Auth\Models\Auth;
 use Dot\Platform\Controller;
 use Dot\Posts\Models\Post;
 use Dot\Posts\Models\PostMeta;

@@ -190,8 +190,8 @@
 
                     </div>
 
-                    @foreach(Action::fire("post.form.featured", $post) as $output)
-                        {!!  $output !!}
+                    @foreach(Action::fire("post.form.featured") as $output)
+                        {!! $output !!}
                     @endforeach
 
                 </div>
