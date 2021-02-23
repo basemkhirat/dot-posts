@@ -13,7 +13,7 @@
     "license": "MIT",
     "type": "package",
     "require": {
-        "dot/platform": "0.4.*",
+        "dot/platform": "*",
         "dot/seo": "dev-master",
         "dot/tags": "dev-master",
         "dot/blocks": "dev-master",
