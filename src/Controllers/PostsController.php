@@ -3,8 +3,8 @@
 namespace Dot\Posts\Controllers;
 
 use Action;
-use Dot\Auth\Models\Auth;
 use Dot\Platform\Controller;
+use Illuminate\Support\Facades\Auth;
 use Dot\Posts\Models\Post;
 use Dot\Posts\Models\PostMeta;
 use Redirect;
@@ -64,12 +64,6 @@ class PostsController extends Controller
             });
         }
 
-        if (Request::filled("block_id") and Request::get("block_id") != 0) {
-            $query->whereHas("blocks", function ($query) {
-                $query->where("blocks.id", Request::get("block_id"));
-            });
-        }
-
         if (Request::filled("format")) {
             $query->where("format", Request::get("format"));
         }
@@ -121,7 +115,6 @@ class PostsController extends Controller
             $post->tags()->detach();
             $post->categories()->detach();
             $post->galleries()->detach();
-            $post->blocks()->detach();
 
             $post->delete();
 
@@ -207,7 +200,6 @@ class PostsController extends Controller
             $post->syncTags(Request::get("tags", []));
             $post->categories()->sync(Request::get("categories", []));
             $post->galleries()->sync(Request::get("galleries", []));
-            $post->syncBlocks(Request::get("blocks", []));
 
             // Saving post meta
 
@@ -231,7 +223,6 @@ class PostsController extends Controller
         $this->data["post_tags"] = array();
         $this->data["post_categories"] = collect([]);
         $this->data["post_galleries"] = collect([]);
-        $this->data["post_blocks"] = collect([]);
         $this->data["post"] = $post;
 
         return View::make("posts::edit", $this->data);
@@ -271,7 +262,6 @@ class PostsController extends Controller
             $post->categories()->sync(Request::get("categories", []));
             $post->galleries()->sync(Request::get("galleries", []));
             $post->syncTags(Request::get("tags", []));
-            $post->syncBlocks(Request::get("blocks", []));
 
             // Fire saved action
 
@@ -296,7 +286,6 @@ class PostsController extends Controller
         $this->data["post_tags"] = $post->tags->pluck("name")->toArray();
         $this->data["post_categories"] = $post->categories;
         $this->data["post_galleries"] = $post->galleries;
-        $this->data["post_blocks"] = $post->blocks;
         $this->data["post"] = $post;
 
         return View::make("posts::edit", $this->data);

@@ -9,11 +9,18 @@ use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Navigation;
-use URL;
+use Dot\Platform\Facades\Action;
 
 class Posts extends \Dot\Platform\Plugin
 {
 
+    /*
+     * @var array
+     */
+    protected $dependencies = [
+        "tags" => \Dot\Tags\Tags::class,
+        "categories" => \Dot\Categories\Categories::class
+    ];
     /**
      * @var array
      */
@@ -43,7 +50,7 @@ class Posts extends \Dot\Platform\Plugin
 
             $data = [];
 
-            $cat_id = (int)Request::get("cat_id");
+            $cat_id = (int)request()->get("cat_id");
 
             $data["cat_id"] = $cat_id;
 

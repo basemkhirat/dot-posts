@@ -277,35 +277,6 @@
                         </div>
                     </div>
 
-                    <div class="panel panel-default">
-                        <div class="panel-heading">
-                            <i class="fa fa-th-large"></i>
-                            {{ trans("posts::posts.add_block") }}
-                        </div>
-                        <div class="panel-body">
-                            @if (Dot\Blocks\Models\Block::count())
-                                <ul class='tree-views'>
-                                    @foreach(Dot\Blocks\Models\Block::all() as $block)
-                                        <li>
-                                            <div class='tree-row checkbox i-checks'>
-                                                <label>
-                                                    <input type='checkbox'
-                                                           @if ($post and in_array($block->id, $post_blocks->pluck("id")->toArray())) checked="checked"
-                                                           @endif
-                                                           name='blocks[]'
-                                                           value='{{ $block->id }}'>
-                                                    &nbsp; {{ $block->name }}
-                                                </label>
-                                            </div>
-                                    @endforeach
-                                </ul>
-                            @else
-                                {{ trans("posts::posts.no_blocks") }}
-                            @endif
-                        </div>
-                    </div>
-
-
                     <div class="panel panel-default format-area album-format-area">
                         <div class="panel-heading">
                             <i class="fa fa-camera"></i>

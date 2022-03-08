@@ -79,15 +79,6 @@
                                 ?>
                             </select>
 
-
-                            <select name="block_id" class="form-control chosen-select chosen-rtl">
-                                <option value="">{{ trans("posts::posts.all_blocks") }}</option>
-                                @foreach(Dot\Blocks\Models\Block::all() as $block)
-                                    <option @if (Request::get("block_id") == $block->id) selected='selected' @endif
-                                    value="{{ $block->id }}">{{ $block->name }}</option>
-                                @endforeach
-                            </select>
-
                             <select name="format" class="form-control chosen-select chosen-rtl">
                                 <option value="">{{ trans("posts::posts.all_formats") }}</option>
                                 @foreach (config("posts.formats") as $format => $icon)

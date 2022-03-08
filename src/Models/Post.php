@@ -2,14 +2,11 @@
 
 namespace Dot\Posts\Models;
 
-use Cache;
-use Dot\Blocks\Models\Block;
 use Dot\Categories\Models\Category;
 use Dot\Galleries\Models\Gallery;
 use Dot\Media\Models\Media;
 use Dot\Platform\Model;
 use Dot\Posts\Scopes\Post as PostScope;
-use Dot\Seo\Models\SEO;
 use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
 
@@ -114,15 +111,6 @@ class Post extends Model
     }
 
     /**
-     * Seo relation
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
-     */
-    public function seo()
-    {
-        return $this->hasOne(SEO::class);
-    }
-
-    /**
      * Image relation
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -147,15 +135,6 @@ class Post extends Model
     public function user()
     {
         return $this->hasOne(User::class, "id", "user_id");
-    }
-
-    /**
-     * Blocks relation
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function blocks()
-    {
-        return $this->belongsToMany(Block::class, "posts_blocks", "post_id", "block_id");
     }
 
     /**
@@ -199,29 +178,5 @@ class Post extends Model
     public function tags()
     {
         return $this->belongsToMany(Tag::class, "posts_tags", "post_id", "tag_id");
-    }
-
-    /**
-     * Sync blocks
-     * @param $blks
-     */
-    function syncBlocks($blks)
-    {
-
-        $new_blocks = collect($blks);
-        $old_blocks = $this->blocks->pluck("id");
-
-        $added_blocks = $new_blocks->diff($old_blocks)->toArray();
-
-        foreach (Block::whereIn("id", $added_blocks)->get() as $block) {
-            $block->addPost($this);
-        }
-
-        $removed_blocks = $old_blocks->diff($new_blocks)->toArray();
-
-        foreach (Block::whereIn("id", $removed_blocks)->get() as $block) {
-            $block->removePost($this);
-        }
-
     }
 }

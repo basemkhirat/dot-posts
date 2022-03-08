@@ -14,9 +14,7 @@
     "type": "package",
     "require": {
         "dot/platform": "*",
-        "dot/seo": "*",
         "dot/tags": "*",
-        "dot/blocks": "*",
         "dot/categories": "*"
     },
     "autoload": {
