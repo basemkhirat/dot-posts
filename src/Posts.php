@@ -3,7 +3,6 @@
 namespace Dot\Posts;
 
 use Dot\Categories\Models\Category;
-use Dot\Galleries\Models\Gallery;
 use Dot\Posts\Models\Post;
 use Dot\Tags\Models\Tag;
 use Dot\Users\Models\User;
@@ -71,7 +70,6 @@ class Posts extends \Dot\Platform\Plugin
             $data["articles_count"] = $ob->count();
 
             $data["users_count"] = User::where("status", 1)->count();
-            $data["galleries_count"] = Gallery::count();
             $data["categories_count"] = Category::where("parent", 0)->count();
             $data["tags_count"] = Tag::count();
 
@@ -104,7 +102,6 @@ class Posts extends \Dot\Platform\Plugin
             $data["posts_charts"] = array_reverse($posts_charts);
 
             return view("posts::widgets.featured", $data);
-
         });
     }
 }

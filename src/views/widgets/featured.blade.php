@@ -18,12 +18,6 @@
             </li>
             <li class="list-group-item">
                 <span class="label label-primary pull-right">
-                    <?php echo $galleries_count; ?>
-                </span>
-                <?php echo trans("dashboard::dashboard.galleries"); ?>
-            </li>
-            <li class="list-group-item">
-                <span class="label label-primary pull-right">
                     <?php echo $users_count; ?>
                 </span>
                 <?php echo trans("dashboard::dashboard.users"); ?>
@@ -49,8 +43,6 @@
     </div>
 </div>
 
-
-
 @section("footer")
 
     <script src="<?php echo assets("admin::") ?>/js/plugins/chartJs/Chart.min.js"></script>
@@ -62,13 +54,13 @@
                 labels: [<?php echo '"' . join('", "', array_keys($posts_charts)) . '"'; ?>],
                 datasets: [
                     {
-                        label: "الأخبار",
-                        fillColor: "rgba(26,179,148,0.5)",
-                        strokeColor: "rgba(26,179,148,0.7)",
-                        pointColor: "rgba(26,179,148,1)",
+                        label: "{{ trans('posts::posts.posts') }}",
+                        fillColor: "#f5f5f5",
+                        strokeColor: "#1e8cbe",
+                        pointColor: "#1e8cbe",
                         pointStrokeColor: "#fff",
                         pointHighlightFill: "#fff",
-                        pointHighlightStroke: "rgba(26,179,148,1)",
+                        pointHighlightStroke: "#1e8cbe",
                         data: [<?php echo join(', ', array_values($posts_charts)); ?>]
                     }
                 ]
