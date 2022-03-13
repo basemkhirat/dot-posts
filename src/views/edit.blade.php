@@ -277,39 +277,6 @@
                         </div>
                     </div>
 
-                    <div class="panel panel-default format-area album-format-area">
-                        <div class="panel-heading">
-                            <i class="fa fa-camera"></i>
-                            {{ trans("posts::posts.add_gallery") }}
-                            <a href="javascript:void(0)" class="add_gallery pull-right text-navy"><i
-                                    class="fa fa-plus"></i></a>
-                        </div>
-                        <div class="panel-body">
-                            <div class="iwell add_gallery"
-                                 @if ($post and count($post_galleries->toArray()) > 0) style="display:none" @endif>
-                                {{ trans("posts::posts.no_galleries_found") }}
-                                <a href="javascript:void(0)" class="add_gallery pull-right text-navy"><i
-                                        class="fa fa-info-circle"></i></a>
-                            </div>
-
-                            <div class="post_galleries">
-                                @if ($post)
-                                    @foreach ($post_galleries->toArray() as $gallery)
-                                        <div class="iwell post_gallery"
-                                             data-gallery-id="{{ $gallery["id"] }}">{{ $gallery["name"] }}
-                                            <input type="hidden" name="galleries[]" value="{{ $gallery["id"] }}"/>
-                                            <a href="javascript:void(0)"
-                                               class="remove_gallery pull-right text-navy">
-                                                <i class="fa fa-times"></i>
-                                            </a>
-                                        </div>
-                                    @endforeach
-                                @endif
-
-                            </div>
-                        </div>
-                    </div>
-
 
                     <div class="panel panel-default">
                         <div class="panel-heading">
@@ -557,63 +524,6 @@
                 }
             });
 
-
-            $(".add_gallery").filemanager({
-                types: "image|video|audio|pdf",
-                panel: "galleries",
-                gallery_id: function () {
-                    return 0;
-                },
-                galleries: function (result) {
-                    result.forEach(function (row) {
-                        if ($(".post_galleries [data-gallery-id=" + row.id + "]").length == 0) {
-                            var html = '<div class="iwell post_gallery" data-gallery-id="' + row.id + '">' + row.name
-                                + '<input type="hidden" name="galleries[]" value="' + row.id + '" />'
-                                + '<a href="javascript:void(0)" class="remove_gallery pull-right text-navy"><i class="fa fa-times"></i></a></div>';
-                            $(".post_galleries").html(html);
-                        }
-                    });
-                    if ($(".post_galleries [data-gallery-id]").length != 0) {
-                        $(".iwell.add_gallery").slideUp();
-                    } else {
-                        $(".iwell.add_gallery").slideDown();
-                    }
-
-                },
-                error: function (media_path) {
-                    alert(media_path + " is not an image");
-                }
-            });
-            $("body").on("click", ".remove_gallery", function () {
-                var base = $(this);
-                var data_gallery = base.parents(".post_gallery");
-                var data_gallery_id = data_gallery.attr("data-gallery-id");
-                bootbox.dialog({
-                    message: "هل أنت متأكد من الحذف ؟",
-                    buttons: {
-                        success: {
-                            label: "موافق",
-                            className: "btn-success",
-                            callback: function () {
-                                data_gallery.remove();
-                                if ($(".post_galleries [data-gallery-id]").length != 0) {
-                                    $(".iwell.add_gallery").slideUp();
-                                } else {
-                                    $(".iwell.add_gallery").slideDown();
-                                }
-
-                            }
-                        },
-                        danger: {
-                            label: "إلغاء",
-                            className: "btn-primary",
-                            callback: function () {
-                            }
-                        },
-                    },
-                    className: "bootbox-sm"
-                });
-            });
 
         });
 

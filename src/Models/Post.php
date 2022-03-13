@@ -3,7 +3,6 @@
 namespace Dot\Posts\Models;
 
 use Dot\Categories\Models\Category;
-use Dot\Galleries\Models\Gallery;
 use Dot\Media\Models\Media;
 use Dot\Platform\Model;
 use Dot\Posts\Scopes\Post as PostScope;
@@ -144,15 +143,6 @@ class Post extends Model
     public function categories()
     {
         return $this->belongsToMany(Category::class, "posts_categories", "post_id", "category_id");
-    }
-
-    /**
-     * Galleries relation
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
-     */
-    public function galleries()
-    {
-        return $this->belongsToMany(Gallery::class, "posts_galleries", "post_id", "gallery_id");
     }
 
     /**

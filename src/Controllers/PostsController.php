@@ -7,10 +7,6 @@ use Dot\Platform\Controller;
 use Illuminate\Support\Facades\Auth;
 use Dot\Posts\Models\Post;
 use Dot\Posts\Models\PostMeta;
-use Redirect;
-use Request;
-use View;
-
 
 /**
  * Class PostsController
@@ -33,9 +29,9 @@ class PostsController extends Controller
     function index()
     {
 
-        if (Request::isMethod("post")) {
-            if (Request::filled("action")) {
-                switch (Request::get("action")) {
+        if (request()->isMethod("post")) {
+            if (request()->filled("action")) {
+                switch (request()->get("action")) {
                     case "delete":
                         return $this->delete();
                     case "activate":
@@ -46,52 +42,52 @@ class PostsController extends Controller
             }
         }
 
-        $this->data["sort"] = (Request::filled("sort")) ? Request::get("sort") : "created_at";
-        $this->data["order"] = (Request::filled("order")) ? Request::get("order") : "DESC";
-        $this->data['per_page'] = (Request::filled("per_page")) ? Request::get("per_page") : NULL;
+        $this->data["sort"] = (request()->filled("sort")) ? request()->get("sort") : "created_at";
+        $this->data["order"] = (request()->filled("order")) ? request()->get("order") : "DESC";
+        $this->data['per_page'] = (request()->filled("per_page")) ? request()->get("per_page") : NULL;
 
         $query = Post::with('image', 'user', 'tags')->orderBy($this->data["sort"], $this->data["order"]);
 
-        if (Request::filled("tag_id")) {
+        if (request()->filled("tag_id")) {
             $query->whereHas("tags", function ($query) {
-                $query->where("tags.id", Request::get("tag_id"));
+                $query->where("tags.id", request()->get("tag_id"));
             });
         }
 
-        if (Request::filled("category_id") and Request::get("category_id") != 0) {
+        if (request()->filled("category_id") and request()->get("category_id") != 0) {
             $query->whereHas("categories", function ($query) {
-                $query->where("categories.id", Request::get("category_id"));
+                $query->where("categories.id", request()->get("category_id"));
             });
         }
 
-        if (Request::filled("format")) {
-            $query->where("format", Request::get("format"));
+        if (request()->filled("format")) {
+            $query->where("format", request()->get("format"));
         }
 
-        if (Request::filled("from")) {
-            $query->where("created_at", ">=", Request::get("from"));
+        if (request()->filled("from")) {
+            $query->where("created_at", ">=", request()->get("from"));
         }
 
-        if (Request::filled("to")) {
-            $query->where("created_at", "<=", Request::get("to"));
+        if (request()->filled("to")) {
+            $query->where("created_at", "<=", request()->get("to"));
         }
 
-        if (Request::filled("user_id")) {
+        if (request()->filled("user_id")) {
             $query->whereHas("user", function ($query) {
-                $query->where("users.id", Request::get("user_id"));
+                $query->where("users.id", request()->get("user_id"));
             });
         }
 
-        if (Request::filled("status")) {
-            $query->where("status", Request::get("status"));
+        if (request()->filled("status")) {
+            $query->where("status", request()->get("status"));
         }
 
-        if (Request::filled("q")) {
-            $query->search(urldecode(Request::get("q")));
+        if (request()->filled("q")) {
+            $query->search(urldecode(request()->get("q")));
         }
         $this->data["posts"] = $query->paginate($this->data['per_page']);
 
-        return View::make("posts::show", $this->data);
+        return view()->make("posts::show", $this->data);
     }
 
     /**
@@ -100,7 +96,7 @@ class PostsController extends Controller
      */
     public function delete()
     {
-        $ids = Request::get("id");
+        $ids = request()->get("id");
 
         $ids = is_array($ids) ? $ids : [$ids];
 
@@ -114,7 +110,6 @@ class PostsController extends Controller
 
             $post->tags()->detach();
             $post->categories()->detach();
-            $post->galleries()->detach();
 
             $post->delete();
 
@@ -123,7 +118,7 @@ class PostsController extends Controller
             Action::fire("post.deleted", $post);
         }
 
-        return Redirect::back()->with("message", trans("posts::posts.events.deleted"));
+        return redirect()->back()->with("message", trans("posts::posts.events.deleted"));
     }
 
     /**
@@ -133,7 +128,7 @@ class PostsController extends Controller
      */
     public function status($status)
     {
-        $ids = Request::get("id");
+        $ids = request()->get("id");
 
         $ids = is_array($ids) ? $ids : [$ids];
 
@@ -158,7 +153,7 @@ class PostsController extends Controller
             $message = trans("posts::posts.events.deactivated");
         }
 
-        return Redirect::back()->with("message", $message);
+        return redirect()->back()->with("message", $message);
     }
 
     /**
@@ -170,19 +165,19 @@ class PostsController extends Controller
 
         $post = new Post();
 
-        if (Request::isMethod("post")) {
+        if (request()->isMethod("post")) {
 
-            $post->title = Request::get('title');
-            $post->excerpt = Request::get('excerpt');
-            $post->content = Request::get('content');
-            $post->image_id = Request::get('image_id', 0);
-            $post->media_id = Request::get('media_id', 0);
+            $post->title = request()->get('title');
+            $post->excerpt = request()->get('excerpt');
+            $post->content = request()->get('content');
+            $post->image_id = request()->get('image_id', 0);
+            $post->media_id = request()->get('media_id', 0);
             $post->user_id = Auth::user()->id;
-            $post->status = Request::get("status", 0);
-            $post->format = Request::get("format", "post");
+            $post->status = request()->get("status", 0);
+            $post->format = request()->get("format", "post");
             $post->lang = app()->getLocale();
 
-            $post->published_at = Request::get('published_at');
+            $post->published_at = request()->get('published_at');
 
             if (in_array($post->published_at, [NULL, ""])) {
                 $post->published_at = date("Y-m-d H:i:s");
@@ -193,17 +188,16 @@ class PostsController extends Controller
             Action::fire("post.saving", $post);
 
             if (!$post->validate()) {
-                return Redirect::back()->withErrors($post->errors())->withInput(Request::all());
+                return redirect()->back()->withErrors($post->errors())->withInput(request()->all());
             }
 
             $post->save();
-            $post->syncTags(Request::get("tags", []));
-            $post->categories()->sync(Request::get("categories", []));
-            $post->galleries()->sync(Request::get("galleries", []));
+            $post->syncTags(request()->get("tags", []));
+            $post->categories()->sync(request()->get("categories", []));
 
             // Saving post meta
 
-            $custom_fields = array_filter(array_combine(Request::get("custom_names", []), Request::get("custom_values", [])));
+            $custom_fields = array_filter(array_combine(request()->get("custom_names", []), request()->get("custom_values", [])));
 
             foreach ($custom_fields as $name => $value) {
                 $meta = new PostMeta();
@@ -216,16 +210,15 @@ class PostsController extends Controller
 
             Action::fire("post.saved", $post);
 
-            return Redirect::route("admin.posts.edit", array("id" => $post->id))
+            return redirect()->route("admin.posts.edit", array("id" => $post->id))
                 ->with("message", trans("posts::posts.events.created"));
         }
 
         $this->data["post_tags"] = array();
         $this->data["post_categories"] = collect([]);
-        $this->data["post_galleries"] = collect([]);
         $this->data["post"] = $post;
 
-        return View::make("posts::edit", $this->data);
+        return view()->make("posts::edit", $this->data);
     }
 
     /**
@@ -238,16 +231,16 @@ class PostsController extends Controller
 
         $post = Post::findOrFail($id);
 
-        if (Request::isMethod("post")) {
+        if (request()->isMethod("post")) {
 
-            $post->title = Request::get('title');
-            $post->excerpt = Request::get('excerpt');
-            $post->content = Request::get('content');
-            $post->image_id = Request::get('image_id', 0);
-            $post->media_id = Request::get('media_id', 0);
-            $post->status = Request::get("status", 0);
-            $post->format = Request::get("format", "post");
-            $post->published_at = Request::get('published_at') != "" ? Request::get('published_at') : date("Y-m-d H:i:s");
+            $post->title = request()->get('title');
+            $post->excerpt = request()->get('excerpt');
+            $post->content = request()->get('content');
+            $post->image_id = request()->get('image_id', 0);
+            $post->media_id = request()->get('media_id', 0);
+            $post->status = request()->get("status", 0);
+            $post->format = request()->get("format", "post");
+            $post->published_at = request()->get('published_at') != "" ? request()->get('published_at') : date("Y-m-d H:i:s");
             $post->lang = app()->getLocale();
 
             // Fire saving action
@@ -255,19 +248,18 @@ class PostsController extends Controller
             Action::fire("post.saving", $post);
 
             if (!$post->validate()) {
-                return Redirect::back()->withErrors($post->errors())->withInput(Request::all());
+                return redirect()->back()->withErrors($post->errors())->withInput(request()->all());
             }
 
             $post->save();
-            $post->categories()->sync(Request::get("categories", []));
-            $post->galleries()->sync(Request::get("galleries", []));
-            $post->syncTags(Request::get("tags", []));
+            $post->categories()->sync(request()->get("categories", []));
+            $post->syncTags(request()->get("tags", []));
 
             // Fire saved action
 
             PostMeta::where("post_id", $post->id)->delete();
 
-            $custom_fields = array_filter(array_combine(Request::get("custom_names", []), Request::get("custom_values", [])));
+            $custom_fields = array_filter(array_combine(request()->get("custom_names", []), request()->get("custom_values", [])));
 
             foreach ($custom_fields as $name => $value) {
                 $meta = new PostMeta();
@@ -280,15 +272,13 @@ class PostsController extends Controller
 
             Action::fire("post.saved", $post);
 
-            return Redirect::route("admin.posts.edit", array("id" => $id))->with("message", trans("posts::posts.events.updated"));
+            return redirect()->route("admin.posts.edit", array("id" => $id))->with("message", trans("posts::posts.events.updated"));
         }
 
         $this->data["post_tags"] = $post->tags->pluck("name")->toArray();
         $this->data["post_categories"] = $post->categories;
-        $this->data["post_galleries"] = $post->galleries;
         $this->data["post"] = $post;
 
-        return View::make("posts::edit", $this->data);
+        return view()->make("posts::edit", $this->data);
     }
-
 }

@@ -18,21 +18,3 @@ Route::group([
         $route->post('newSlug', 'PostsController@new_slug');
     });
 });
-
-/*
- * API
- */
-
-Route::group([
-    "prefix" => API,
-    "middleware" => ["auth:api"],
-    "namespace" => "Dot\\Posts\\Controllers"
-], function ($route) {
-    $route->get("/posts/show", "Dot\Posts\Controllers\PostsApiController@show");
-    $route->post("/posts/create", "Dot\Posts\Controllers\PostsApiController@create");
-    $route->post("/posts/update", "Dot\Posts\Controllers\PostsApiController@update");
-    $route->post("/posts/views", "Dot\Posts\Controllers\PostsApiController@views");
-    $route->post("/posts/destroy", "Dot\Posts\Controllers\PostsApiController@destroy");
-});
-
-
