@@ -1,5 +1,6 @@
 {
     "name": "dot/posts",
+    "version": "0.2.13",
     "description": "The posts plugin of dot/platform",
     "keywords": [
         "framework",
